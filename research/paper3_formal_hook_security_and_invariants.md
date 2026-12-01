@@ -86,7 +86,7 @@ $$
 $$
 
 ### Theorem 3.5 (Strict Positivity of the Defensive Fee Separation Gap δ > 0)
-> Consider the 2-state regime transition kernel $P$ between calm baseline state $q_{\text{calm}}$ ($\gamma = \gamma_{\text{base}}$) and active defensive override state $q_{\text{def}}$ ($\gamma \ge \gamma_{\text{base}} + \delta$). Whenever $\delta > 0$, the observable fee operator $\Gamma = \operatorname{diag}(\gamma_{\text{base}}, \gamma_{\text{def}})$ admits a strictly positive spectral gap $\lambda_2(\Gamma) - \lambda_1(\Gamma) \ge \delta > 0$, ensuring unambiguous cryptographic separation between fallback baseline flow and attested toxic-regime protection.
+> Consider the 2-state regime transition kernel $P$ between calm baseline state $q_{\text{calm}}$ ($\gamma = \gamma_{\text{base}}$) and active defensive override state $q_{\text{def}}$ ($\gamma \ge \gamma_{\text{base}} + \delta$). Whenever $\delta > 0$, the observable fee operator $\Gamma = \mathrm{diag}(\gamma_{\text{base}}, \gamma_{\text{def}})$ admits a strictly positive spectral gap $\lambda_2(\Gamma) - \lambda_1(\Gamma) \ge \delta > 0$, ensuring unambiguous cryptographic separation between fallback baseline flow and attested toxic-regime protection.
 
 **Proof.** Because `DynamicFeeApplied` is emitted exclusively in `afterSwap` when `_consumePendingFeeMeta(poolIdRaw)` observes an active EIP-1153 transient slot with verified `nonce != 0`, whereas `DefensiveFeeFallbackTriggered` is emitted in `beforeSwap` with `protocolFeePips = 0` and transient state zeroed, the two event classes occupy disjoint state transitions. The eigenvalue separation of $\Gamma$ over $\mathcal{I}_{\text{active}}$ equals $\inf_{n \in \mathcal{I}_{\text{active}}} (\gamma_n - \gamma_{\text{base}}) = \delta > 0$. $\blacksquare$
 
