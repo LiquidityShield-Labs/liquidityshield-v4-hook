@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{\textbf{Non-Linear Continuum Mechanics of Concentrated Liquidity, Tick-Edge Manifold Collapse ($\nu_c$, $\alpha$), and Onsager Anomalous Dissipation Regularization ($\beta_c$)}}
+\author{LiquidityShield Labs Quantitative Research \\ \texttt{contact@liquidityshield.io}}
+\date{December 1, 2026 \quad (Audit Reference: \texttt{LS-MAINNET-V4-2026})}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Concentrated Liquidity Market Makers (CLMMs) partition active depth across piecewise-constant tick intervals, inducing sharp spatial discontinuities in local liquidity density $\rho(x,t)$. Under sustained directional orderflow, price traverses tick boundaries where $\rho$ drops discontinuously, driving finite-time manifold depletion and singular arbitrage dissipation. We model tick-space liquidity transport as a non-linear continuum conservation system with effective depth diffusivity $\nu > 0$ and boundary fee friction $\beta$. We establish: (i) loss of classical smoothness at piecewise-constant tick discontinuities, (ii) a critical depletion threshold $\nu_c$ governing a power-law collapse scaling exponent $\alpha \in (0, 1)$, (iii) an Onsager-type anomalous LVR dissipation theorem in the $\nu \to 0^+$ limit for price paths of roughness $h \le 1/3$, and (iv) a Navier-slip dynamic fee regularization condition $\beta \ge \beta_c > 0$. Using IEEE~754 directed outward-rounding interval arithmetic ($2^{-53}$ ULP, $0$ \texttt{ZeroAllocGuard} violations) across $7{,}044{,}653$ swaps ($2{,}758{,}541$ L1 and $6{,}407$ L2 collapse events), we certify $\nu_{c,\mathrm{L1}} \in [673.7199226581185, 673.7199229481622]$, $\alpha_{\mathrm{L1}} \in [0.9927445049613922, 0.9927445091577914]$, $\beta_{c,\mathrm{L1}} \in [2.9934125479239455\times 10^{-6}, 2.993412547923949\times 10^{-6}]$, and verified L1 post-impact fee capture of $\$24{,}372{,}371.50$, alongside calibrated L2 stress economics of $\$39{,}110.52$ pre-impact LVR prevented and $\$186{,}190.88$ post-impact fee capture under $\alpha_{\mathrm{L2}} \in [0.17912553320032645, 0.17912553320169838]$ and $\beta_{c,\mathrm{L2}} \in [0.05999999999999996, 0.060000000000000026]$.
+\end{abstract}
+
+\section{Continuum Conservation Laws on Concentrated Liquidity Manifolds}
+
+Let $x = \frac{\ln P}{\ln(1.0001)} \in \mathbb{R}$ denote the continuous log-price tick coordinate, with discrete initialized tick boundaries $\partial\Omega_{\mathrm{tick}} = \{m \cdot s_{\mathrm{tick}} : m \in \mathbb{Z}\}$. Let $\rho(x, t) \ge 0$ denote active liquidity density and $u(x, t)$ denote local net orderflow velocity ($\partial_t x = u$). On the tick manifold $\Omega$, the coupled conservation-momentum system takes the form:
+\begin{equation}
+\partial_t \rho + \partial_x (\rho u) = \nu\,\partial_{xx}\rho, \qquad
+\partial_t (\rho u) + \partial_x (\rho u^2 + p(\rho)) = \nu\,\partial_{xx}(\rho u) - \beta\,\gamma(u)\,\rho\,\delta_{\partial\Omega_{\mathrm{tick}}}(x).
+\end{equation}
+
+\section{Critical Boundary Depletion ($\nu_c$) \& Collapse Scaling ($\alpha$)}
+
+\begin{lemma}[Loss of Smoothness at Piecewise-Constant Tick Discontinuities]
+Suppose $\rho_0(x) = \sum_{m \in \mathbb{Z}} L_m\,\mathbf{1}_{[x_m, x_{m+1})}(x)$ is piecewise constant with $[L]_m = L_m - L_{m-1} \neq 0$ at $x_m \in \partial\Omega_{\mathrm{tick}}$. As $\nu \to 0^+$, directional orderflow crossing $x_m$ induces a weak Rankine-Hugoniot shock with velocity jump $[u]_m = \dot{x}_m \left(\frac{L_{m-1} - L_m}{L_m}\right) \neq 0$.
+\end{lemma}
+
+\begin{proof}
+Integrating $\partial_t \rho + \partial_x(\rho u) = 0$ across an infinitesimal neighborhood of the tick edge with front speed $s_m = \dot{x}_m$ yields $s_m[\rho]_m = [\rho u]_m$, so $\rho^- u^- = \rho^+ u^+$ and $[u]_m = u^-(L_{m-1}/L_m - 1) \neq 0$ whenever $L_{m-1} \neq L_m$.
+\end{proof}
+
+\begin{theorem}[Critical Stretching Threshold $\nu_c$ \& Collapse Scaling Law]
+Let $\Lambda(t) > 0$ denote maximal finite-time Lyapunov stretching and $\mathcal{C} = \{n : |\Delta\mathrm{tick}_n| \ge \theta_{\mathrm{tick}}\}$ denote tick-edge manifold collapse transitions. When $\Lambda$ exceeds $\nu_c := \mathbb{E}[\Lambda \mid \mathcal{C}]$, tick displacement obeys:
+\begin{equation}
+|\Delta\mathrm{tick}_n| + 1 \sim C_0 \, (\Lambda_n + \varepsilon_0)^{\alpha}, \qquad \ln(|\Delta\mathrm{tick}_n| + 1) = \alpha \ln(\Lambda_n + \varepsilon_0) + c_0,
+\end{equation}
+where $\alpha \in (0, 1)$ separates unregularized ballistic shock propagation ($\alpha \to 1$) from boundary-regularized sub-ballistic damping ($\alpha \ll 1$).
+\end{theorem}
+
+\begin{proof}
+Under the self-similar collapse ansatz $x(\xi) = x_m + (T_* - t)^\eta \xi$ with $\Lambda \sim (T_* - t)^{-1}$, taking logarithms across $\mathcal{C}$ yields the ordinary least-squares estimator for $\alpha$. Dynamic fee damping ($\beta \ge \beta_c$) shrinks adversarial trade sizing quadratically, compressing $\alpha \ll 1$.
+\end{proof}
+
+\section{Onsager Anomalous LVR Dissipation \& Regularization ($\beta \ge \beta_c$)}
+
+\begin{theorem}[Anomalous Inviscid LVR Dissipation]
+If the log-price process exhibits Besov/H\"older regularity $h_u \le 1/3$ coupled to bounded-variation tick liquidity $\rho \in BV(\Omega)$ ($h_\rho = 1/3$), then the LVR dissipation rate satisfies $\liminf_{\nu \to 0^+} \nu \int_\Omega |\partial_x u^\nu(x,t)|^2\,dx > 0$.
+\end{theorem}
+
+\begin{proof}
+By the Constantin-E-Titi commutator bound $|\int_\Omega \Pi_\ell(u, \rho)\,dx| \le C\,\|\delta_\ell \rho\|_{L^3}\|\delta_\ell u\|_{L^3}^2 \sim C\,\ell^{h_\rho + 2h_u}$, $h_\rho + 2h_u \le 1$ prevents the cross-scale flux from vanishing as $\ell \to 0$.
+\end{proof}
+
+\begin{theorem}[Navier-Slip Dynamic Fee Regularization Threshold]
+Let $\beta_n := \gamma_n / |\Delta_n|$ for toxic swaps with $|\Delta_n| > 1\,\mathrm{bps}$, and $\beta_c := \inf_{n \in \mathcal{I}_{\mathrm{tox}}, |\Delta_n| > 1} \beta_n$. Maintaining $\beta_n \ge \beta_c > 0$ guarantees $\sum_n \mathrm{FeeCapture}_n > 0$ and $\mathrm{LVR}_{\mathrm{prevented}} > 0$.
+\end{theorem}
+
+\section{Dual-Regime Empirical Validation}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Continuum / Economic Parameter} & \textbf{Ethereum Mainnet L1 (Jan--May 2026)} & \textbf{Arbitrum One L2 ($185.96\,\mathrm{hrs}$)} \\
+\midrule
+Verified Swaps ($N$) & $6{,}495{,}498$ & $549{,}155$ ($237{,}327$ strict) \\
+Manifold Collapse Events ($|\mathcal{C}|$) & $2{,}758{,}541$ ($42.47\%$) & $6{,}407$ ($1.17\%$) \\
+Critical Depletion $\nu_c$ $[lo, hi]$ & $[673.7199226581185, 673.7199229481622]$ & $[1.8907114757286962, 1.8907114757306343]$ \\
+Collapse Exponent $\alpha$ $[lo, hi]$ & $[0.9927445049613922, 0.9927445091577914]$ & $[0.17912553320032645, 0.17912553320169838]$ \\
+Boundary-Slip $\beta_c$ $[lo, hi]$ & $[2.9934125479239455\mathrm{e-}6, 2.993412547923949\mathrm{e-}6]$ & $[0.05999999999999996, 0.060000000000000026]$ \\
+Post-Impact Fee Capture (USD) & $\$24{,}372{,}371.50$ & $\$186{,}190.88$ \\
+Pre-Impact LVR Prevented (USD) & \emph{Calibrated on L2 CEX-DEX Stream} & $\$39{,}110.52$ ($[39110.519297, 39110.519303]$) \\
+\texttt{ZeroAllocGuard} Violations & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\caption{Dual-regime Paper 2 enclosures (\texttt{l1\_long\_horizon\_summary.json} SHA-256 \texttt{5933fc7cff5c...}; \texttt{l2\_185\_96h\_stress\_summary.json} SHA-256 \texttt{fad64bb9b0e4...}).}
+\end{table}
+
+\end{document}

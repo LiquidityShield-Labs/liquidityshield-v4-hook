@@ -6,6 +6,7 @@
 [![Verification Suites](https://img.shields.io/badge/Verification%20Suites-348%20%2F%20348%20Passing-38BDF8.svg)](benchmarks/README.md)
 [![Slither Audit](https://img.shields.io/badge/Slither%20v0.11.6-0%20High%20%2F%200%20Med-10B981.svg)](SECURITY.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.PENDING.svg)](https://doi.org/10.5281/zenodo.PENDING) <!-- Replace PENDING with minted Zenodo record ID upon archival -->
 
 ---
 
@@ -112,6 +113,7 @@ liquidityshield-v4-hook/
 ├── CHANGELOG.md                                                  # Release & deployment audit log
 ├── CONTRIBUTING.md                                               # Contributor guardrails & local verification workflow
 ├── LICENSE                                                       # MIT License
+├── CITATION.cff                                                  # GitHub / Zenodo academic citation metadata (v1.1.0)
 ├── .github/workflows/ci.yml                                      # Foundry CI + SHA-256 / IEEE 754 enclosure verifier
 ├── contracts/
 │   ├── foundry.toml                                              # Solc 0.8.26, Cancun EVM, fuzz & invariant config
@@ -144,7 +146,8 @@ liquidityshield-v4-hook/
     ├── README.md                                                 # Quantitative Research Hub & publication index
     ├── paper1_execution_latency_and_contraction.md               # Paper 01: Latency Asymmetry & Banach Contraction (k < 1)
     ├── paper2_boundary_depletion_and_onsager_dissipation.md      # Paper 02: Boundary Depletion (nu_c, alpha) & Onsager LVR
-    └── paper3_formal_hook_security_and_invariants.md             # Paper 03: Formal Hook Invariants & Spectral Gap (delta > 0)
+    ├── paper3_formal_hook_security_and_invariants.md             # Paper 03: Formal Hook Invariants & Spectral Gap (delta > 0)
+    └── latex/                                                    # Self-contained IEEE/arXiv/SSRN .tex manuscripts
 ```
 
 ---
