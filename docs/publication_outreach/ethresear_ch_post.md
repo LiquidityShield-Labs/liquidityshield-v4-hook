@@ -2,6 +2,7 @@
 
 **Target Category:** `Economics` / `Mechanism Design` / `Security`  
 **Archival DOI:** `10.5281/zenodo.24729226` ([https://doi.org/10.5281/zenodo.24729226](https://doi.org/10.5281/zenodo.24729226))  
+**SSRN Preprints:** [Paper 1 (`7775082`)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7775082) · [Paper 2 (`7775118`)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7775118) · [Paper 3 (`7775158`)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7775158)  
 **Repository:** [https://github.com/LiquidityShield-Labs/liquidityshield-v4-hook](https://github.com/LiquidityShield-Labs/liquidityshield-v4-hook)
 
 ---
