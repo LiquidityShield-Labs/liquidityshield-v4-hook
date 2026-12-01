@@ -1,10 +1,14 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.95in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{makecell}
 \usepackage{hyperref}
 \usepackage{microtype}
 
+\setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{remark}[theorem]{Remark}
@@ -17,7 +21,7 @@
 \maketitle
 
 \begin{abstract}
-Discrete-time Automated Market Makers (AMMs) experience structural Loss-Versus-Rebalancing (LVR) and toxic adverse selection whenever continuous-time off-chain price discovery outpaces block-interval on-chain settlement. We formalize this execution-layer latency asymmetry on a filtered jump-diffusion probability space and prove that asynchronous off-chain vault rebalancing architectures (\texttt{Arrakis}, \texttt{Gamma}, \texttt{Bunni}) are structurally subordinate to atomic top-of-block arbitrage extraction under Proposer-Builder Separation (PBS). We then formulate an atomic pre-swap dynamic fee operator $\mathcal{T}_\gamma$ enforced inside the \texttt{beforeSwap} hook frame via short-lived EIP-712 / EIP-2 \texttt{secp256k1} attestations issued by an isolated black-box execution oracle ($16.51\,\mu\mathrm{s}$ P50 / $39.02\,\mu\mathrm{s}$ P99 signing latency). Using adjoint variation over worst-case orderflow perturbations, we prove a strict $L^1$ Banach contraction theorem ($k < 1$) on active toxic support and verify the bound via computer-assisted mathematical proofs in IEEE~754 directed outward-rounding interval arithmetic ($2^{-53}$ ULP precision) with $0$ dynamic memory allocations ($0$ \texttt{ZeroAllocGuard} violations). Across $7{,}044{,}653$ verified real-world state transitions---comprising $6{,}495{,}498$ Ethereum Mainnet L1 swaps (blocks $24{,}136{,}053$--$25{,}218{,}797$, Jan~1--May~31, 2026) and $549{,}155$ Arbitrum One L2 swaps (blocks $526{,}265{,}264$--$528{,}594{,}154$, exact $185.96\,\mathrm{hours}$)---the contraction factor satisfies $k_{\mathrm{L1}} \in [0.9998889955569699, 0.999888996761089] < 1$ under uncalibrated multi-pool L1 transitions capped at $100\,\mathrm{bps}$ and $k_{\mathrm{L2}} \in [0.003616337056431174, 0.003616337056813516] < 1$ ($99.638\%$ mean toxic basis attenuation) under calibrated single-pool CEX-DEX gating.
+Discrete-time Automated Market Makers (AMMs) experience structural Loss-Versus-Rebalancing (LVR) and toxic adverse selection whenever continuous-time off-chain price discovery outpaces block-interval on-chain settlement. We formalize this execution-layer latency asymmetry on a filtered jump-diffusion probability space and prove that asynchronous off-chain vault rebalancing architectures (\texttt{Arrakis}, \texttt{Gamma}, \texttt{Bunni}) are structurally subordinate to atomic top-of-block arbitrage extraction under Proposer-Builder Separation (PBS). We then formulate an atomic pre-swap dynamic fee operator $\mathcal{T}_\gamma$ enforced inside the \texttt{beforeSwap} hook frame via short-lived EIP-712 / EIP-2 \texttt{secp256k1} attestations issued by an isolated black-box execution oracle ($16.51\,\mu\mathrm{s}$ P50 / $39.02\,\mu\mathrm{s}$ P99 signing latency). Using adjoint variation over worst-case orderflow perturbations, we prove a strict $L^1$ Banach contraction theorem ($k < 1$) on active toxic support and verify the bound via computer-assisted mathematical proofs in IEEE~754 directed outward-rounding interval arithmetic ($2^{-53}$ ULP precision) with $0$ dynamic memory allocations ($0$ \texttt{ZeroAllocGuard} violations). Across $7{,}044{,}653$ verified real-world state transitions---comprising $6{,}495{,}498$ Ethereum Mainnet L1 swaps (blocks $24{,}136{,}053$--$25{,}218{,}797$, Jan~1--May~31, 2026) and $549{,}155$ Arbitrum One L2 swaps (blocks $526{,}265{,}264$--$528{,}594{,}154$, exact $185.96\,\mathrm{hours}$)---the contraction factor satisfies $k_{\mathrm{L1}} \in [0.9998889955569699,\allowbreak 0.999888996761089] < 1$ under uncalibrated multi-pool L1 transitions capped at $100\,\mathrm{bps}$ and $k_{\mathrm{L2}} \in [0.003616337056431174,\allowbreak 0.003616337056813516] < 1$ ($99.638\%$ mean toxic basis attenuation) under calibrated single-pool CEX-DEX gating.
 \end{abstract}
 
 \section{First-Principles Stochastic Microstructure Formulation}
@@ -50,7 +54,7 @@ At block epoch $\tau_n$, the block builder solves the integer knapsack problem o
 
 \section{Adjoint Adversarial MEV Bounds \& Banach Contraction ($k < 1$)}
 
-\textbf{LiquidityShield v4} eliminates the $\ge 1$-block inclusion lag by inverting control flow: the off-chain black-box execution oracle attaches a short-lived cryptographic dynamic-fee commitment (\texttt{DynamicFeeOverride}, $384$-byte canonical \texttt{hookData}) verified atomically inside \texttt{LiquidityShieldV4Hook.beforeSwap()} (\texttt{0x2aceC20899F7C7a75d4a9950912B41c5Fb3640c4}). Let $\hat{\gamma}_n \ge 0$ denote the signed fee override clamped on-chain to governance bounds $[\gamma_{\min}, \gamma_{\max}]$:
+\textbf{LiquidityShield v4} eliminates the $\ge 1$-block inclusion lag by inverting control flow: the off-chain black-box execution oracle attaches a short-lived cryptographic dynamic-fee commitment (\texttt{DynamicFeeOverride}, $384$-byte canonical \texttt{hookData}) verified atomically inside \texttt{LiquidityShieldV4Hook.\allowbreak beforeSwap()} (\texttt{0x2aceC20899F7C7a75d4a9950912B41c5Fb3640c4}). Let $\hat{\gamma}_n \ge 0$ denote the signed fee override clamped on-chain to governance bounds $[\gamma_{\min}, \gamma_{\max}]$:
 \begin{equation}
 \gamma_n := \min\!\big(\gamma_{\max},\, \max(\gamma_{\min},\, \hat{\gamma}_n)\big), \qquad (\mathcal{T}_\gamma \Delta)_n := \max(0,\, \Delta_n - \gamma_n).
 \end{equation}
@@ -82,22 +86,23 @@ Since $\gamma_n \ge \gamma_{\min} > 0$ and $\Delta_n > 0$ for all $n \in \mathca
 
 We evaluate Theorem~3.2 across $7{,}044{,}653$ verified swaps in IEEE~754 outward-rounding interval arithmetic ($2^{-53}$ ULP, $0$ \texttt{ZeroAllocGuard} violations): (1) $6{,}495{,}498$ Ethereum Mainnet L1 \texttt{WETH/USDC/USDT/WBTC} swaps extracted from $27{,}111{,}105$ raw swaps across four \texttt{PAR1} footer-verified partitions (\texttt{2026\_01}, \texttt{2026\_02}, \texttt{2026\_04}, \texttt{2026\_05}; truncated \texttt{2026\_03} and \texttt{2026\_06} rejected), and (2) $549{,}155$ Arbitrum One L2 swaps ($237{,}327$ strict institutional swaps, exact $185.96\,\mathrm{hours}$).
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \small
-\begin{tabular}{@{}lcc@{}}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}X c c @{}}
 \toprule
-\textbf{Metric / IEEE 754 Enclosure} & \textbf{Ethereum Mainnet L1 (Jan--May 2026)} & \textbf{Arbitrum One L2 ($185.96\,\mathrm{hrs}$)} \\
+\textbf{Metric / IEEE 754 Enclosure} & \textbf{Ethereum Mainnet L1} & \textbf{Arbitrum One L2 ($185.96\,\mathrm{h}$)} \\
 \midrule
 Verified Swaps ($N$) & $6{,}495{,}498$ & $549{,}155$ ($237{,}327$ strict) \\
 Block Span & $24{,}136{,}053 \to 25{,}218{,}797$ & $526{,}265{,}264 \to 528{,}594{,}154$ \\
 Toxic-Regime Swaps & $3{,}569{,}413$ ($54.95\%$) & $308{,}501$ ($56.18\%$) \\
-Mean $|\Delta|$ (bps) $[lo, hi]$ & $[28613.552272637346, 28613.552305364305]$ & $[6.218418431464532, 6.218418432080391]$ \\
-Max $|\Delta|$ (bps) $[lo, hi]$ & $[334066.8831944131, 334066.8831944132]$ & $[499.99999999999994, 500.00000000000006]$ \\
-Contraction $k$ $[k_{\mathrm{lo}}, k_{\mathrm{hi}}]$ & $[0.9998889955569699, 0.999888996761089]$ & $[0.003616337056431174, 0.003616337056813516]$ \\
+Mean $|\Delta|$ (bps) $[lo, hi]$ & \makecell{$[28613.552272637346,$ \\ $28613.552305364305]$} & \makecell{$[6.218418431464532,$ \\ $6.218418432080391]$} \\
+Max $|\Delta|$ (bps) $[lo, hi]$ & \makecell{$[334066.8831944131,$ \\ $334066.8831944132]$} & \makecell{$[499.99999999999994,$ \\ $500.00000000000006]$} \\
+Contraction $k$ $[k_{\mathrm{lo}}, k_{\mathrm{hi}}]$ & \makecell{$[0.9998889955569699,$ \\ $0.999888996761089]$} & \makecell{$[0.003616337056431174,$ \\ $0.003616337056813516]$} \\
 \texttt{ZeroAllocGuard} Violations & $0$ & $0$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \caption{Dual-regime Paper 1 enclosures (\texttt{l1\_long\_horizon\_summary.json} SHA-256 \texttt{5933fc7cff5c...}; \texttt{l2\_185\_96h\_stress\_summary.json} SHA-256 \texttt{fad64bb9b0e4...}).}
 \end{table}
 

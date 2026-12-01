@@ -1,10 +1,14 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.95in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{makecell}
 \usepackage{hyperref}
 \usepackage{microtype}
 
+\setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 
@@ -16,7 +20,7 @@
 \maketitle
 
 \begin{abstract}
-Concentrated Liquidity Market Makers (CLMMs) partition active depth across piecewise-constant tick intervals, inducing sharp spatial discontinuities in local liquidity density $\rho(x,t)$. Under sustained directional orderflow, price traverses tick boundaries where $\rho$ drops discontinuously, driving finite-time manifold depletion and singular arbitrage dissipation. We model tick-space liquidity transport as a non-linear continuum conservation system with effective depth diffusivity $\nu > 0$ and boundary fee friction $\beta$. We establish: (i) loss of classical smoothness at piecewise-constant tick discontinuities, (ii) a critical depletion threshold $\nu_c$ governing a power-law collapse scaling exponent $\alpha \in (0, 1)$, (iii) an Onsager-type anomalous LVR dissipation theorem in the $\nu \to 0^+$ limit for price paths of roughness $h \le 1/3$, and (iv) a Navier-slip dynamic fee regularization condition $\beta \ge \beta_c > 0$. Using IEEE~754 directed outward-rounding interval arithmetic ($2^{-53}$ ULP, $0$ \texttt{ZeroAllocGuard} violations) across $7{,}044{,}653$ swaps ($2{,}758{,}541$ L1 and $6{,}407$ L2 collapse events), we certify $\nu_{c,\mathrm{L1}} \in [673.7199226581185, 673.7199229481622]$, $\alpha_{\mathrm{L1}} \in [0.9927445049613922, 0.9927445091577914]$, $\beta_{c,\mathrm{L1}} \in [2.9934125479239455\times 10^{-6}, 2.993412547923949\times 10^{-6}]$, and verified L1 post-impact fee capture of $\$24{,}372{,}371.50$, alongside calibrated L2 stress economics of $\$39{,}110.52$ pre-impact LVR prevented and $\$186{,}190.88$ post-impact fee capture under $\alpha_{\mathrm{L2}} \in [0.17912553320032645, 0.17912553320169838]$ and $\beta_{c,\mathrm{L2}} \in [0.05999999999999996, 0.060000000000000026]$.
+Concentrated Liquidity Market Makers (CLMMs) partition active depth across piecewise-constant tick intervals, inducing sharp spatial discontinuities in local liquidity density $\rho(x,t)$. Under sustained directional orderflow, price traverses tick boundaries where $\rho$ drops discontinuously, driving finite-time manifold depletion and singular arbitrage dissipation. We model tick-space liquidity transport as a non-linear continuum conservation system with effective depth diffusivity $\nu > 0$ and boundary fee friction $\beta$. We establish: (i) loss of classical smoothness at piecewise-constant tick discontinuities, (ii) a critical depletion threshold $\nu_c$ governing a power-law collapse scaling exponent $\alpha \in (0, 1)$, (iii) an Onsager-type anomalous LVR dissipation theorem in the $\nu \to 0^+$ limit for price paths of roughness $h \le 1/3$, and (iv) a Navier-slip dynamic fee regularization condition $\beta \ge \beta_c > 0$. Using IEEE~754 directed outward-rounding interval arithmetic ($2^{-53}$ ULP, $0$ \texttt{ZeroAllocGuard} violations) across $7{,}044{,}653$ swaps ($2{,}758{,}541$ L1 and $6{,}407$ L2 collapse events), we certify $\nu_{c,\mathrm{L1}} \in [673.7199226581185,\allowbreak 673.7199229481622]$, $\alpha_{\mathrm{L1}} \in [0.9927445049613922,\allowbreak 0.9927445091577914]$, $\beta_{c,\mathrm{L1}} \in [2.9934125479239455\times 10^{-6},\allowbreak 2.993412547923949\times 10^{-6}]$, and verified L1 post-impact fee capture of $\$24{,}372{,}371.50$, alongside calibrated L2 stress economics of $\$39{,}110.52$ pre-impact LVR prevented and $\$186{,}190.88$ post-impact fee capture under $\alpha_{\mathrm{L2}} \in [0.17912553320032645,\allowbreak 0.17912553320169838]$ and $\beta_{c,\mathrm{L2}} \in [0.05999999999999996,\allowbreak 0.060000000000000026]$.
 \end{abstract}
 
 \section{Continuum Conservation Laws on Concentrated Liquidity Manifolds}
@@ -65,23 +69,24 @@ Let $\beta_n := \gamma_n / |\Delta_n|$ for toxic swaps with $|\Delta_n| > 1\,\ma
 
 \section{Dual-Regime Empirical Validation}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \small
-\begin{tabular}{@{}lcc@{}}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}X c c @{}}
 \toprule
-\textbf{Continuum / Economic Parameter} & \textbf{Ethereum Mainnet L1 (Jan--May 2026)} & \textbf{Arbitrum One L2 ($185.96\,\mathrm{hrs}$)} \\
+\textbf{Continuum / Economic Parameter} & \textbf{Ethereum Mainnet L1} & \textbf{Arbitrum One L2 ($185.96\,\mathrm{h}$)} \\
 \midrule
 Verified Swaps ($N$) & $6{,}495{,}498$ & $549{,}155$ ($237{,}327$ strict) \\
 Manifold Collapse Events ($|\mathcal{C}|$) & $2{,}758{,}541$ ($42.47\%$) & $6{,}407$ ($1.17\%$) \\
-Critical Depletion $\nu_c$ $[lo, hi]$ & $[673.7199226581185, 673.7199229481622]$ & $[1.8907114757286962, 1.8907114757306343]$ \\
-Collapse Exponent $\alpha$ $[lo, hi]$ & $[0.9927445049613922, 0.9927445091577914]$ & $[0.17912553320032645, 0.17912553320169838]$ \\
-Boundary-Slip $\beta_c$ $[lo, hi]$ & $[2.9934125479239455\mathrm{e-}6, 2.993412547923949\mathrm{e-}6]$ & $[0.05999999999999996, 0.060000000000000026]$ \\
+Critical Depletion $\nu_c$ $[lo, hi]$ & \makecell{$[673.7199226581185,$ \\ $673.7199229481622]$} & \makecell{$[1.8907114757286962,$ \\ $1.8907114757306343]$} \\
+Collapse Exponent $\alpha$ $[lo, hi]$ & \makecell{$[0.9927445049613922,$ \\ $0.9927445091577914]$} & \makecell{$[0.17912553320032645,$ \\ $0.17912553320169838]$} \\
+Boundary-Slip $\beta_c$ $[lo, hi]$ & \makecell{$[2.9934125479239455\mathrm{e-}6,$ \\ $2.993412547923949\mathrm{e-}6]$} & \makecell{$[0.05999999999999996,$ \\ $0.060000000000000026]$} \\
 Post-Impact Fee Capture (USD) & $\$24{,}372{,}371.50$ & $\$186{,}190.88$ \\
-Pre-Impact LVR Prevented (USD) & \emph{Calibrated on L2 CEX-DEX Stream} & $\$39{,}110.52$ ($[39110.519297, 39110.519303]$) \\
+Pre-Impact LVR Prevented (USD) & \emph{Calibrated on L2 Stream} & \makecell{$\$39{,}110.52$ \\ $[39110.519297, 39110.519303]$} \\
 \texttt{ZeroAllocGuard} Violations & $0$ & $0$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \caption{Dual-regime Paper 2 enclosures (\texttt{l1\_long\_horizon\_summary.json} SHA-256 \texttt{5933fc7cff5c...}; \texttt{l2\_185\_96h\_stress\_summary.json} SHA-256 \texttt{fad64bb9b0e4...}).}
 \end{table}
 
