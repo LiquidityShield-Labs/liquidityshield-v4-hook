@@ -13,7 +13,7 @@
 
 ## Mathematical Abstract
 
-Integrating an off-chain pricing oracle into an on-chain Automated Market Maker (AMM) introduces acute smart-contract custody, fee-griefing, signature-replay, and liveness-halt attack surfaces. We model the coupled Ethereum Mainnet deployment of `LiquidityShieldV4Hook` (`0x2aceC20899F7C7a75d4a9950912B41c5Fb3640c4`) and `AdaptiveFeeHookVerifier` (`0x10FaEd56CB65f126932E8daEBC6Af459a0C9708e`) as a finite-state EVM transition automaton $\mathcal{M}$ executing under EIP-1153 transient storage and Uniswap v4 `0x00C4` address-encoded permissions. We prove five unconditional safety and liveness invariants (`INV-01` through `INV-05`)—Zero LP Principal Custody, Hard Fee Ceiling Lattice Invariance, Zero-Double-Charge Protocol Split, Multi-Dimensional Non-Replayability, and Non-Reverting `beforeSwap` Liveness—and prove strict positivity of the spectral security gap $\delta > 0$ separating active defensive overrides from calm baseline execution. All invariants are verified across `348 / 348` verification test suites (`32,768` stateful property-based Foundry invariant calls across `256` runs at `128` call depth with `0` reverts, `5,000` stateless property-fuzz runs, and Slither `v0.11.6` with `0 High / 0 Medium` findings) and corroborated by IEEE 754 outward-rounded interval proofs (`0 ZeroAllocGuard violations`) over `7,044,653` execution transitions (`6,803,999` active EIP-712 signed overrides and `240,654` deterministic baseline fallback transitions; $\delta_{\text{L1}} \in [8.881784197001251\times 10^{-16}, 8.881784197001252\times 10^{-16}]\,\text{bps} > 0$, $\delta_{\text{L2}} \in [24.999999999999996, 25.000000000000004]\,\text{bps} > 0$).
+Integrating an off-chain pricing oracle into an on-chain Automated Market Maker (AMM) introduces acute smart-contract custody, fee-griefing, signature-replay, and liveness-halt attack surfaces. We model the coupled Ethereum Mainnet deployment of `LiquidityShieldV4Hook` (`0x2aceC20899F7C7a75d4a9950912B41c5Fb3640c4`) and `AdaptiveFeeHookVerifier` (`0x10FaEd56CB65f126932E8daEBC6Af459a0C9708e`) as a finite-state EVM transition automaton $\mathcal{M}$ executing under EIP-1153 transient storage and Uniswap v4 `0x00C4` address-encoded permissions. We prove five unconditional safety and liveness invariants (`INV-01` through `INV-05`)—Zero LP Principal Custody, Hard Fee Ceiling Lattice Invariance, Zero-Double-Charge Protocol Split, Multi-Dimensional Non-Replayability, and Non-Reverting `beforeSwap` Liveness—and prove strict positivity of the spectral security gap $\delta > 0$ separating active defensive overrides from calm baseline execution. All invariants are verified across `348 / 348` verification test suites (`32,768` stateful property-based Foundry invariant calls across `256` runs at `128` call depth with `0` reverts, `5,000` stateless property-fuzz runs, and Slither `v0.11.6` with `0 High / 0 Medium` findings) and corroborated by IEEE 754 outward-rounded interval proofs (`0 ZeroAllocGuard violations`) over `7,044,653` execution transitions (`6,803,999` active EIP-712 signed overrides and `240,654` deterministic baseline fallback transitions; `δ_L1 ∈ [8.881784197001251e-16, 8.881784197001252e-16] bps > 0`, `δ_L2 ∈ [24.999999999999996, 25.000000000000004] bps > 0`).
 
 ---
 
@@ -26,8 +26,8 @@ $$
 $$
 
 where:
-- $\mathcal{Q}_{\text{perm}}$ is persistent contract storage comprising immutable references (`poolManager`, `verifier`), governance bounds `(minFeePips, defaultPoolFeeBps, maxFeePips, protocolFeeShareBps)`, currency-keyed ERC-6909 accrual accounting `accruedProtocolFeesByCurrency`, and verifier replay mappings `(usedNonces[poolId][nonce], minValidNonce[poolId])`.
-- $\mathcal{Q}_{\text{trans}}$ is EIP-1153 transaction-scoped transient storage (`tstore`/`tload`) isolated across three `keccak256`-seeded slots: `_TRANSIENT_META_SLOT_SEED`, `_TRANSIENT_NONCE_SLOT_SEED`, and `_UNLOCK_AUTHORIZED_SLOT`.
+- `Q_perm` is persistent contract storage comprising immutable references (`poolManager`, `verifier`), governance bounds `(minFeePips, defaultPoolFeeBps, maxFeePips, protocolFeeShareBps)`, currency-keyed ERC-6909 accrual accounting `accruedProtocolFeesByCurrency`, and verifier replay mappings `(usedNonces[poolId][nonce], minValidNonce[poolId])`.
+- `Q_trans` is EIP-1153 transaction-scoped transient storage (`tstore`/`tload`) isolated across three `keccak256`-seeded slots: `_TRANSIENT_META_SLOT_SEED`, `_TRANSIENT_NONCE_SLOT_SEED`, and `_UNLOCK_AUTHORIZED_SLOT`.
 - $\Sigma$ is the set of external EVM calls parameterized by caller `msg.sender`, `PoolKey`, `SwapParams`, `BalanceDelta`, and arbitrary calldata `hookData` $\in \{0, 1\}^*$.
 - Address-encoded permission verification in `LiquidityShieldV4Hook.constructor` enforces `(uint160(address(this)) & 0x3FFF) == 0x00C4`, enabling strictly three callbacks: `BEFORE_SWAP_FLAG` (`0x0080`), `AFTER_SWAP_FLAG` (`0x0040`), and `AFTER_SWAP_RETURNS_DELTA_FLAG` (`0x0004`). All remaining `11` Uniswap v4 hook callbacks revert unconditionally with `HookNotImplemented()`.
 
@@ -38,10 +38,10 @@ Canonical dynamic-fee payloads must satisfy `hookData.length == CANONICAL_HOOK_D
 ## 2. Formal Safety & Liveness Theorems (`INV-01` through `INV-05`)
 
 ### Theorem 3.1 (`INV-01`: Zero LP Principal Custody & ERC-6909 Claim Isomorphism)
-> Along every reachable execution trace of $\mathcal{M}$ starting from $q_0$, (a) neither `LiquidityShieldV4Hook` nor `AdaptiveFeeHookVerifier` ever holds LP principal tokens or unencumbered native ETH ($\text{balance}_{\text{ETH}} = 0$), and (b) claimable protocol fee accounting is strictly isomorphic to ERC-6909 balances inside `PoolManager`:
+> Along every reachable execution trace of $\mathcal{M}$ starting from initial state `q_0`, (a) neither `LiquidityShieldV4Hook` nor `AdaptiveFeeHookVerifier` ever holds LP principal tokens or unencumbered native ETH (`balance_ETH = 0`), and (b) claimable protocol fee accounting is strictly isomorphic to ERC-6909 balances inside `PoolManager`:
 
 $$
-\forall c \in \text{Currency}, \qquad \texttt{accruedProtocolFeesByCurrency}[c] = \texttt{poolManager.balanceOf}(\texttt{address(hook)}, \text{id}(c)).
+\forall c \in \mathrm{Currency}, \qquad \texttt{accruedProtocolFeesByCurrency}[c] = \texttt{poolManager.balanceOf}(\texttt{address(hook)}, \mathrm{id}(c)).
 $$
 
 **Proof.** Neither contract implements `receive()` or `fallback()`, and `LiquidityShieldV4Hook` executes zero ERC-20 `transfer`, `transferFrom`, or `approve` calls. Because all `modifyLiquidity` and `donate` callbacks are disabled in `0x00C4` and revert `HookNotImplemented()`, LP capital never transits the hook. In `afterSwap`, when `protocolFeeAmount > 0`, the hook invokes `poolManager.mint(address(this), id(c), protocolFeeAmount)` and increments `accruedProtocolFeesByCurrency[c]` by the identical integer `protocolFeeAmount` before returning `SafeCast.toInt128(protocolFeeAmount)`. Conversely, `claimProtocolFees(c, amount)` checks `amount <= accruedProtocolFeesByCurrency[c]`, decrements `accruedProtocolFeesByCurrency[c]` by `amount` prior to external calls (`nonReentrant`), sets `_UNLOCK_AUTHORIZED_SLOT = 1` in EIP-1153 transient storage, and executes `poolManager.burn` + `poolManager.take` inside `unlockCallback` before resetting `_UNLOCK_AUTHORIZED_SLOT = 0`. By induction on every reachable transition, equality holds identically. $\blacksquare$
@@ -70,7 +70,7 @@ $$
 > For every dynamic-fee pool (`key.fee.isDynamicFee() == true`), for any arbitrary calldata $\texttt{hookData} \in \{0,1\}^*$, `LiquidityShieldV4Hook.beforeSwap` invoked by `PoolManager` never reverts and leaves transient storage cleanly cleared whenever fallback triggers:
 
 $$
-\forall \texttt{hookData} \in \{0,1\}^*, \quad \texttt{beforeSwap}(\cdot, \cdot, \cdot, \texttt{hookData}) \Downarrow (\texttt{selector}, \Delta_0, \gamma_{\text{out}} | \texttt{0x400000}).
+\forall \texttt{hookData} \in \{0,1\}^*, \quad \texttt{beforeSwap}(\cdot, \cdot, \cdot, \texttt{hookData}) \Downarrow (\texttt{selector}, \Delta_0, \gamma_{\text{out}} \mid \texttt{0x400000}).
 $$
 
 **Proof.** When `!key.fee.isDynamicFee()`, `beforeSwap` clears transient slots via `_clearPendingFeeMeta(poolIdRaw)` and returns `(selector, ZERO_DELTA, 0)`. Otherwise, if `hookData.length == 0`, it clears transient slots, emits `DefensiveFeeFallbackTriggered(poolIdRaw, defaultPoolFeeBps)`, and returns `defaultPoolFeeBps | OVERRIDE_FEE_FLAG`. If `hookData.length > 0`, `beforeSwap` delegates verification to `this.verifyFeeOverrideAndSplit(poolIdRaw, hookData)` inside a `try / catch` isolation block; any revert (`InvalidHookDataLength`, expired block/timestamp, replay, bad signer, invalid pool) is caught cleanly in the `catch` branch, clearing transient state, emitting `DefensiveFeeFallbackTriggered`, and returning `defaultPoolFeeBps | OVERRIDE_FEE_FLAG`. Thus `totalBeforeSwapReverts == 0` identically. $\blacksquare$
@@ -79,16 +79,20 @@ $$
 
 ## 3. Spectral Security Gap (δ > 0) & Regime Separation Operator
 
-Let $\gamma_{\text{base}} > 0$ denote the calm baseline swap fee (`5.0` bps on Mainnet / L2 baseline) and let $\mathcal{I}_{\text{active}} = \{n : \text{signed}(n) \land \gamma_n > \gamma_{\text{base}}\}$ denote the set of active cryptographic defensive overrides. Define the defensive spectral security gap:
+Let `γ_base > 0` denote the calm baseline swap fee (`5.0` bps on Mainnet / L2 baseline) and let `I_active` denote the set of active cryptographic defensive overrides:
 
 $$
-\delta := \inf_{n \in \mathcal{I}_{\text{active}}} (\gamma_n - \gamma_{\text{base}}).
+\mathcal{I}_{\text{active}} := \{n : \mathrm{signed}(n) \land \gamma_n > \gamma_{\text{base}}\}, \qquad \delta := \inf_{n \in \mathcal{I}_{\text{active}}} (\gamma_n - \gamma_{\text{base}}).
 $$
 
 ### Theorem 3.5 (Strict Positivity of the Defensive Fee Separation Gap δ > 0)
-> Consider the 2-state regime transition kernel $P$ between calm baseline state $q_{\text{calm}}$ ($\gamma = \gamma_{\text{base}}$) and active defensive override state $q_{\text{def}}$ ($\gamma \ge \gamma_{\text{base}} + \delta$). Whenever $\delta > 0$, the observable fee operator $\Gamma = \mathrm{diag}(\gamma_{\text{base}}, \gamma_{\text{def}})$ admits a strictly positive spectral gap $\lambda_2(\Gamma) - \lambda_1(\Gamma) \ge \delta > 0$, ensuring unambiguous cryptographic separation between fallback baseline flow and attested toxic-regime protection.
+> Consider the 2-state regime transition kernel $P$ between calm baseline state `q_calm` (`γ = γ_base`) and active defensive override state `q_def` (`γ ≥ γ_base + δ`). Whenever $\delta > 0$, the observable fee operator `Γ = diag(γ_base, γ_def)` admits a strictly positive spectral gap `λ₂(Γ) - λ₁(Γ) ≥ δ > 0`, ensuring unambiguous cryptographic separation between fallback baseline flow and attested toxic-regime protection.
 
-**Proof.** Because `DynamicFeeApplied` is emitted exclusively in `afterSwap` when `_consumePendingFeeMeta(poolIdRaw)` observes an active EIP-1153 transient slot with verified `nonce != 0`, whereas `DefensiveFeeFallbackTriggered` is emitted in `beforeSwap` with `protocolFeePips = 0` and transient state zeroed, the two event classes occupy disjoint state transitions. The eigenvalue separation of $\Gamma$ over $\mathcal{I}_{\text{active}}$ equals $\inf_{n \in \mathcal{I}_{\text{active}}} (\gamma_n - \gamma_{\text{base}}) = \delta > 0$. $\blacksquare$
+**Proof.** Because `DynamicFeeApplied` is emitted exclusively in `afterSwap` when `_consumePendingFeeMeta(poolIdRaw)` observes an active EIP-1153 transient slot with verified `nonce != 0`, whereas `DefensiveFeeFallbackTriggered` is emitted in `beforeSwap` with `protocolFeePips = 0` and transient state zeroed, the two event classes occupy disjoint state transitions. The eigenvalue separation of $\Gamma$ over `I_active` satisfies:
+
+$$
+\lambda_2(\Gamma) - \lambda_1(\Gamma) \ge \inf_{n \in \mathcal{I}_{\text{active}}} (\gamma_n - \gamma_{\text{base}}) = \delta > 0. \qquad \blacksquare
+$$
 
 ---
 
@@ -96,7 +100,7 @@ $$
 
 ### 4.1 IEEE 754 Interval Verification Across `7,044,653` Execution Transitions
 
-Combining Ethereum Mainnet L1 (`6,495,498` verified transitions) and Arbitrum One L2 (`549,155` verified transitions) yields **`7,044,653`** verified execution transitions (`6,803,999` active EIP-712 `secp256k1` signed dynamic-fee overrides and `240,654` deterministic `NO_TOXICITY` baseline fallback transitions), all certified with `0 ZeroAllocGuard violations` under $2^{-53}$ IEEE 754 directed outward-rounding arithmetic:
+Combining Ethereum Mainnet L1 (`6,495,498` verified transitions) and Arbitrum One L2 (`549,155` verified transitions) yields **`7,044,653`** verified execution transitions (`6,803,999` active EIP-712 `secp256k1` signed dynamic-fee overrides and `240,654` deterministic `NO_TOXICITY` baseline fallback transitions), all certified with `0 ZeroAllocGuard violations` under `2⁻⁵³` IEEE 754 directed outward-rounding arithmetic:
 
 | Security Metric / Enclosure | Ethereum Mainnet L1 (Jan–May 2026) | Arbitrum One L2 (`185.96 hrs` Stress) |
 | :--- | :---: | :---: |
