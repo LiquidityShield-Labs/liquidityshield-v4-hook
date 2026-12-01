@@ -72,7 +72,7 @@ flowchart TD
 
 ## Dual-Regime Computer-Assisted Verification Summary
 
-All empirical metrics are certified via **IEEE 754 directed outward-rounding interval arithmetic** (`[lo, hi]` enclosures at $2^{-53}$ ULP machine precision) with **`0` dynamic memory allocations (`0 ZeroAllocGuard violations`)** across **`7,044,653`** verified real-world state transitions and **`348 / 348`** verification suites (`32,768` stateful property-based Foundry invariant calls, `0` reverts; Slither `v0.11.6`: `0 High / 0 Medium`):
+All empirical metrics are certified via **IEEE 754 directed outward-rounding interval arithmetic** (`[lo, hi]` enclosures at `2⁻⁵³` ULP machine precision) with **`0` dynamic memory allocations (`0 ZeroAllocGuard violations`)** across **`7,044,653`** verified real-world state transitions and **`348 / 348`** verification suites (`32,768` stateful property-based Foundry invariant calls, `0` reverts; Slither `v0.11.6`: `0 High / 0 Medium`):
 
 | Empirical Metric / Enclosure | Ethereum Mainnet L1 (Jan–May 2026) | Arbitrum One L2 (`185.96 hrs` Stress) |
 | :--- | :---: | :---: |

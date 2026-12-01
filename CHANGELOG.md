@@ -6,7 +6,7 @@ All notable releases and verified deployment milestones for `LiquidityShield-Lab
 
 ### Added
 - **Publication-Grade Quantitative Research Series (`research/`)**:
-  - `research/paper1_execution_latency_and_contraction.md`: Sub-Block Execution Latency, Continuous-Time CEX-DEX Divergence, and Banach Contraction ($k < 1$) via Atomic `beforeSwap` Attestations.
+  - `research/paper1_execution_latency_and_contraction.md`: Sub-Block Execution Latency, Continuous-Time CEX-DEX Divergence, and Banach Contraction (`k < 1`) via Atomic `beforeSwap` Attestations.
   - `research/paper2_boundary_depletion_and_onsager_dissipation.md`: Non-Linear Continuum Mechanics of Concentrated Liquidity, Tick-Edge Manifold Collapse (`ν_c`, `α`), and Onsager Anomalous Dissipation Regularization (`β_c`).
   - `research/paper3_formal_hook_security_and_invariants.md`: Formal Security Invariants, Spectral Security Gap (`δ > 0`), Bounded Dynamic Fee Envelopes, and Non-Custodial Liveness Guarantees for Institutional Uniswap v4 Hooks.
 - **Synchronized Dual-Regime Benchmark Summaries & Verifier (`benchmarks/`)**:

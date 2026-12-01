@@ -110,5 +110,5 @@ Indexers, LP vaults, and analytics pipelines should subscribe to the following c
 
 - [ ] **Pool Configuration**: Verify `key.fee == 0x800000` (`DYNAMIC_FEE_FLAG`) and `key.hooks == 0x2aceC20899F7C7a75d4a9950912B41c5Fb3640c4`.
 - [ ] **Payload Length Check**: Confirm router `hookData` is exactly `384` bytes when attaching an attestation, or `0` bytes for calm fallback.
-- [ ] **Dedicated Private RPC / IPC**: Connect partner attestor ingestion to a dedicated private node (`wss://` / `https://` or co-located `Reth`/`Erigon` IPC) to eliminate public RPC rate-limit gaps (upgrading capture from `95.68%` to `100%` continuous uptime).
+- [ ] **Dedicated Private RPC / IPC**: Connect partner attestor ingestion to a dedicated private node (`wss://` / `https://` or co-located `Reth`/`Erigon` IPC) to ensure `100%` continuous block-stream ingestion without public rate-limit gaps.
 - [ ] **On-Chain Telemetry Verification**: Verify `VerifyDeployment.s.sol` checks pass against Ethereum Mainnet RPC before enabling institutional LP vault allocations.
