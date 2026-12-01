@@ -1,0 +1,99 @@
+{
+  "schema_version": "4.0.0",
+  "audit_id": "LS-MAINNET-V4-2026-L1-HORIZON",
+  "regime": "ethereum-mainnet-l1-long-horizon",
+  "network": "ethereum-mainnet",
+  "chain_id": 1,
+  "block_range": [24136053, 25218797],
+  "timestamp_ms_range": [1767225611000, 1780271999000],
+  "window_utc": "2026-01-01T00:00:11Z to 2026-05-31T23:59:59Z",
+  "target_assets": ["WETH", "USDC", "USDT", "WBTC"],
+  "data_hygiene": {
+    "raw_swaps_scanned": 27111105,
+    "verified_target_swaps": 6495498,
+    "eof_magic_gate": "PAR1",
+    "verified_partitions": {
+      "2026_01": 7058319,
+      "2026_02": 6566021,
+      "2026_04": 7156472,
+      "2026_05": 6330293
+    },
+    "rejected_truncated_partitions": ["2026_03", "2026_06"]
+  },
+  "mainnet_deployment": {
+    "deployment_block": 26523286,
+    "pool_manager": "0x000000000004444c5dc75cB358380D2e3dE08A90",
+    "liquidity_shield_v4_hook": "0x2aceC20899F7C7a75d4a9950912B41c5Fb3640c4",
+    "adaptive_fee_hook_verifier": "0x10FaEd56CB65f126932E8daEBC6Af459a0C9708e",
+    "cold_owner_and_fee_recipient": "0x70e0939CF2bCDF5229aAe5fa882b0789BA550122",
+    "eip712_operational_signer": "0x09afeE0560a6E0A60EA1f19AD3FbCFE470602336",
+    "hook_permission_mask": "0x00C4",
+    "configured_fee_bounds_pips": {
+      "min_fee_pips": 100,
+      "default_pool_fee_bps": 500,
+      "max_fee_pips": 10000,
+      "protocol_fee_share_bps": 1500,
+      "max_fee_pips_cap": 1000000,
+      "max_protocol_share_bps_cap": 5000
+    }
+  },
+  "ieee754_enclosures": {
+    "precision_ulp": "2^-53",
+    "rounding_mode": "directed_outward",
+    "zero_alloc_violations": 0,
+    "paper1": {
+      "total_swaps": 6495498,
+      "toxic_regime_swaps": 3569413,
+      "pre_impact_lead_swaps": 3569413,
+      "mean_abs_cex_dex_div_bps": {
+        "lo": 28613.552272637346,
+        "hi": 28613.552305364305
+      },
+      "max_abs_cex_dex_div_bps": {
+        "lo": 334066.8831944131,
+        "hi": 334066.8831944132
+      },
+      "contraction_factor_k": {
+        "lo": 0.9998889955569699,
+        "hi": 0.999888996761089
+      }
+    },
+    "paper2": {
+      "total_swaps": 6495498,
+      "manifold_collapse_events": 2758541,
+      "critical_boundary_depletion_nu_c": {
+        "lo": 673.7199226581185,
+        "hi": 673.7199229481622
+      },
+      "power_law_exponent_alpha": {
+        "lo": 0.9927445049613922,
+        "hi": 0.9927445091577914
+      },
+      "post_impact_fee_capture_usd": {
+        "lo": 24372371.486769807,
+        "hi": 24372371.5164266
+      },
+      "dynamic_fee_regularization_beta_c": {
+        "lo": 2.9934125479239455e-6,
+        "hi": 2.993412547923949e-6
+      }
+    },
+    "paper3": {
+      "total_swaps": 6495498,
+      "signed_hook_traces": 6495498,
+      "hard_fee_ceiling_bps": {
+        "lo": 99.99999999999999,
+        "hi": 100.00000000000001
+      },
+      "spectral_security_gap_delta": {
+        "lo": 8.881784197001251e-16,
+        "hi": 8.881784197001252e-16
+      }
+    }
+  },
+  "upstream_oracle_sha256": {
+    "paper1_l1_empirics.json": "04c14f4f7f7048c4786eecd6b9f1a15ced02785b6e02337f16e02486e5a6f9fb",
+    "paper2_l1_empirics.json": "eef52eaa82ac834da789fbfca0e79f5c8cc86d1361485399929be4fcbc976276",
+    "paper3_l1_empirics.json": "488114c71d3f75ddb1c57668115db3cde464435e50c70ab7b90e294ad31286fe"
+  }
+}

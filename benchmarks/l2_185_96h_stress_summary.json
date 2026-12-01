@@ -1,0 +1,93 @@
+{
+  "schema_version": "4.0.0",
+  "audit_id": "LS-MAINNET-V4-2026-L2-STRESS",
+  "regime": "arbitrum-one-high-frequency-stress-audit",
+  "network": "arbitrum-one",
+  "chain_id": 42161,
+  "block_range": [526265264, 528594154],
+  "exact_block_derived_duration_hours": 185.96,
+  "total_swaps": 549155,
+  "strict_institutional_swaps": 237327,
+  "engine_crashes": 0,
+  "attestor_latency_us": {
+    "p50": 16.51,
+    "p99": 39.02,
+    "synthetic_stress_penalty_ms": 150,
+    "production_artificial_lag_ms": 0
+  },
+  "verification_suite": {
+    "total_test_suites": 348,
+    "passed_test_suites": 348,
+    "stateful_invariant_runs": 256,
+    "stateful_invariant_depth": 128,
+    "stateful_property_fuzz_calls": 32768,
+    "stateful_reverts": 0,
+    "slither_version": "0.11.6",
+    "slither_high_findings": 0,
+    "slither_medium_findings": 0
+  },
+  "ieee754_enclosures": {
+    "precision_ulp": "2^-53",
+    "rounding_mode": "directed_outward",
+    "zero_alloc_violations": 0,
+    "paper1": {
+      "total_swaps": 549155,
+      "toxic_regime_swaps": 308501,
+      "pre_impact_lead_swaps": 69675,
+      "mean_abs_cex_dex_div_bps": {
+        "lo": 6.218418431464532,
+        "hi": 6.218418432080391
+      },
+      "max_abs_cex_dex_div_bps": {
+        "lo": 499.99999999999994,
+        "hi": 500.00000000000006
+      },
+      "contraction_factor_k": {
+        "lo": 0.003616337056431174,
+        "hi": 0.003616337056813516
+      }
+    },
+    "paper2": {
+      "total_swaps": 549155,
+      "manifold_collapse_events": 6407,
+      "critical_boundary_depletion_nu_c": {
+        "lo": 1.8907114757286962,
+        "hi": 1.8907114757306343
+      },
+      "power_law_exponent_alpha": {
+        "lo": 0.17912553320032645,
+        "hi": 0.17912553320169838
+      },
+      "onsager_lvr_prevented_usd": {
+        "lo": 39110.51929733738,
+        "hi": 39110.51930266126
+      },
+      "post_impact_fee_capture_usd": {
+        "lo": 186190.88178909474,
+        "hi": 186190.88181092017
+      },
+      "dynamic_fee_regularization_beta_c": {
+        "lo": 0.05999999999999996,
+        "hi": 0.060000000000000026
+      }
+    },
+    "paper3": {
+      "total_swaps": 549155,
+      "signed_hook_traces": 308501,
+      "calm_fallback_transitions": 240654,
+      "hard_fee_ceiling_bps": {
+        "lo": 29.999999999999996,
+        "hi": 30.000000000000004
+      },
+      "spectral_security_gap_delta": {
+        "lo": 24.999999999999996,
+        "hi": 25.000000000000004
+      }
+    }
+  },
+  "upstream_oracle_sha256": {
+    "paper1_empirics.json": "e44b4b20007bb5580c34755c2f18c4db1e84e2e025739914e771c7ee90224ac8",
+    "paper2_empirics.json": "14463707c5a4530703d38f4687744904dbb0686b4a75e5b90758dbb6ef9d3210",
+    "paper3_empirics.json": "36ee9be8e83cf4e977f67e7c3601ba2be4b77afa7eeb1257c06122b45d43d581"
+  }
+}

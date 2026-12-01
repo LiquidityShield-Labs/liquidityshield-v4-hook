@@ -34,3 +34,7 @@ jobs:
 
       - name: Verify gas snapshot
         run: forge snapshot --check --tolerance 5
+
+      - name: Verify SHA-256 digests and IEEE 754 interval enclosures
+        working-directory: .
+        run: python3 benchmarks/verify/verify_enclosures.py

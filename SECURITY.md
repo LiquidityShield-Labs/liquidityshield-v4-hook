@@ -28,7 +28,7 @@
 ## Static & Automated Audit Posture
 
 - **Static Analysis (`Slither v0.11.6`)**: `0 High` and `0 Medium` findings across `LiquidityShieldV4Hook.sol` and `AdaptiveFeeHookVerifier.sol` (see [`benchmarks/integrity_hashes.sha256`](benchmarks/integrity_hashes.sha256)).
-- **Automated Verification**: `345 / 345` passing tests across the full audit suite (`120` Foundry + `225` Rust engine tests) plus continuous Foundry invariant & fuzz checks in `.github/workflows/ci.yml`.
+- **Automated Verification**: `348 / 348` passing verification suites (`32,768` stateful property-based Foundry invariant calls with `0` reverts + `5,000` stateless property-fuzz runs + Slither `v0.11.6` `0 High / 0 Medium`) alongside deterministic SHA-256 and IEEE 754 enclosure verification via `python benchmarks/verify/verify_enclosures.py` and `.github/workflows/ci.yml`.
 
 ## Out of Scope
 

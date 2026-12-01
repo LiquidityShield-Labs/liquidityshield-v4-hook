@@ -38,5 +38,5 @@ Both production contracts sit well below the EIP-170 `24,576 B` runtime limit an
 
 - **P50 Signing Latency**: `16.51 µs`
 - **P99 Signing Latency**: `39.02 µs`
-- **Sample Size**: `237,287` swaps (`$193,182,300.11` volume, blocks `526,265,264`–`528,594,154`)
-- **Production Artificial Lag**: `0 ms` (`150 ms` synthetic worst-case stress-test penalty survived with `$145,985.84` captured extra fees)
+- **Sample Size**: `549,155` total swaps (`237,327` strict institutional swaps, exact `185.96 hours` across Arbitrum One blocks `526,265,264`–`528,594,154`)
+- **Production Artificial Lag**: `0 ms` (`150 ms` synthetic worst-case stress-test penalty survived across the Arbitrum One stress audit)
