@@ -1,0 +1,36 @@
+name: Foundry CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    name: Build, Format, Test & Gas Snapshot
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contracts
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.10.1
+
+      - name: Verify formatting
+        run: forge fmt --check
+
+      - name: Build & check contract sizes
+        run: forge build --sizes
+
+      - name: Run Foundry unit, fuzz & invariant tests
+        run: forge test -vvv
+
+      - name: Verify gas snapshot
+        run: forge snapshot --check --tolerance 5

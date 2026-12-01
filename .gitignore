@@ -1,0 +1,18 @@
+# Foundry build & cache artifacts
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
