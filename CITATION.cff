@@ -4,7 +4,7 @@ message: "If you use the LiquidityShield v4 smart contracts, empirical benchmark
 type: software
 authors:
   - name: "LiquidityShield Labs Quantitative Research"
-    email: "contact@liquidityshield.io"
+    email: "research@liquidityshield.io"
     website: "https://liquidityshield.io"
 repository-code: "https://github.com/LiquidityShield-Labs/liquidityshield-v4-hook"
 url: "https://liquidityshield.io"
