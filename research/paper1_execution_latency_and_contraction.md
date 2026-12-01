@@ -1,4 +1,4 @@
-# Sub-Block Execution Latency, Continuous-Time CEX-DEX Divergence, and Banach Contraction ($k < 1$) via Atomic `beforeSwap` Attestations
+# Sub-Block Execution Latency, Continuous-Time CEX-DEX Divergence, and Banach Contraction (k < 1) via Atomic `beforeSwap` Attestations
 
 | Metadata | Specification |
 | :--- | :--- |
@@ -56,7 +56,7 @@ Furthermore, because reactive rebalancing cannot complete within the same execut
 
 ---
 
-## 3. Adjoint Adversarial MEV Bounds & Banach Contraction ($k < 1$)
+## 3. Adjoint Adversarial MEV Bounds & Banach Contraction (k < 1)
 
 **LiquidityShield v4** eliminates the $\ge 1$-block inclusion lag by inverting control flow: instead of competing against searchers in a post-facto rebalancing race, the off-chain black-box execution oracle attaches a short-lived cryptographic dynamic-fee commitment (`DynamicFeeOverride`, `384`-byte canonical `hookData`) verified atomically inside `LiquidityShieldV4Hook.beforeSwap()` prior to swap execution.
 
@@ -81,7 +81,7 @@ $$
 
 **Proof.** Let $u = \ln(S_{\tau_n} / P_{\tau_n^-})$ with $|u| = \Delta_n \cdot 10^{-4}$ and fee factor $\phi_n = 1 - \gamma_n \cdot 10^{-4}$. By KKT optimality on the constant-product local curve $x y = L_n^2$, an arbitrageur executes a non-zero swap if and only if $|u| > -\ln \phi_n \approx \gamma_n \cdot 10^{-4}$, i.e., $(\mathcal{T}_\gamma \Delta)_n > 0$. Evaluating the adjoint sensitivity $\frac{\partial \Pi_{\text{MEV}}}{\partial (\Delta_n)}$ along the optimal trade trajectory $q^*$ gives $\frac{\partial \Pi_{\text{MEV}}}{\partial u_{\text{net}}} = L_n \sqrt{P_{\tau_n^-}}\,u_{\text{net}} + \mathcal{O}(u_{\text{net}}^2)$ where $u_{\text{net}} = (\mathcal{T}_\gamma \Delta)_n \cdot 10^{-4}$. Integrating from $0$ to $u_{\text{net}}$ yields the quadratic bound above. In particular, whenever $\gamma_n \ge \Delta_n$, $(\mathcal{T}_\gamma \Delta)_n = 0$ and $\Pi_{\text{MEV}}(n) = 0$ identically. $\blacksquare$
 
-### Theorem 1.3 (Strict $L^1$ Contraction on Active Toxic Support)
+### Theorem 1.3 (Strict L¹ Contraction on Active Toxic Support)
 *Suppose $\mathcal{I}_{\text{tox}} \neq \emptyset$ with strictly positive aggregate divergence $\|\Delta\|_{\ell^1(\mathcal{I}_{\text{tox}})} = \sum_{n \in \mathcal{I}_{\text{tox}}} \Delta_n > 0$, and suppose the on-chain governance lower bound satisfies $\gamma_{\min} > 0$. Define the empirical $L^1$ contraction factor:*
 
 $$
@@ -121,14 +121,14 @@ We evaluate Theorem 1.3 across two complementary real-world regimes totaling **`
 
 | Metric / Enclosure | Ethereum Mainnet L1 (Jan–May 2026) | Arbitrum One L2 (`185.96 hrs` Stress) |
 | :--- | :---: | :---: |
-| **Verified Swaps ($N$)** | `6,495,498` (`27,111,105` raw scanned) | `549,155` (`237,327` strict institutional) |
-| **Block Span** | `24,136,053` $\to$ `25,218,797` | `526,265,264` $\to$ `528,594,154` |
-| **Toxic-Regime Swaps ($|\mathcal{I}_{\text{tox}}|$)** | `3,569,413` (`54.95%`) | `308,501` (`56.18%`) |
+| **Verified Swaps (N)** | `6,495,498` (`27,111,105` raw scanned) | `549,155` (`237,327` strict institutional) |
+| **Block Span** | `24,136,053` → `25,218,797` | `526,265,264` → `528,594,154` |
+| **Toxic-Regime Swaps (N_tox)** | `3,569,413` (`54.95%`) | `308,501` (`56.18%`) |
 | **Pre-Impact Lead Swaps** | `3,569,413` | `69,675` |
-| **Mean $\|\Delta\|$ (bps) $[lo, hi]$** | `[28613.552272637346, 28613.552305364305]` | `[6.218418431464532, 6.218418432080391]` |
-| **Max $\|\Delta\|$ (bps) $[lo, hi]$** | `[334066.8831944131, 334066.8831944132]` | `[499.99999999999994, 500.00000000000006]` |
-| **Contraction Factor $k$ $[k_{\text{lo}}, k_{\text{hi}}]$** | `[0.9998889955569699, 0.999888996761089]` | `[0.003616337056431174, 0.003616337056813516]` |
-| **Strict Contraction Verified ($k_{\text{hi}} < 1$)** | **PASS** ($1 - k_{\text{hi}} \ge 1.11003 \times 10^{-4}$) | **PASS** ($99.638\%$ toxic basis attenuated) |
+| **Mean abs(Δ) (bps) [lo, hi]** | `[28613.552272637346, 28613.552305364305]` | `[6.218418431464532, 6.218418432080391]` |
+| **Max abs(Δ) (bps) [lo, hi]** | `[334066.8831944131, 334066.8831944132]` | `[499.99999999999994, 500.00000000000006]` |
+| **Contraction Factor k [k_lo, k_hi]** | `[0.9998889955569699, 0.999888996761089]` | `[0.003616337056431174, 0.003616337056813516]` |
+| **Strict Contraction Verified (k_hi < 1)** | **PASS** (`1 - k_hi >= 1.11003 × 10⁻⁴`) | **PASS** (`99.638%` toxic basis attenuated) |
 | **`ZeroAllocGuard` Heap Violations** | `0` | `0` |
 
 ### 4.3 Microstructure Interpretation of the L1 vs. L2 Contraction Gap

@@ -76,15 +76,15 @@ All empirical metrics are certified via **IEEE 754 directed outward-rounding int
 
 | Empirical Metric / Enclosure | Ethereum Mainnet L1 (Jan–May 2026) | Arbitrum One L2 (`185.96 hrs` Stress) |
 | :--- | :---: | :---: |
-| **Block Span** | `24,136,053` $\to$ `25,218,797` | `526,265,264` $\to$ `528,594,154` |
+| **Block Span** | `24,136,053` → `25,218,797` | `526,265,264` → `528,594,154` |
 | **Verified Swaps** | `6,495,498` (`27,111,105` raw; `PAR1`-gated) | `549,155` (`237,327` strict institutional) |
-| **Contraction Factor ($k < 1$)** | `[0.9998889955569699, 0.999888996761089]` | `[0.003616337056431174, 0.003616337056813516]` |
-| **Critical Depletion ($\nu_c$)** | `[673.7199226581185, 673.7199229481622]` | `[1.8907114757286962, 1.8907114757306343]` |
-| **Collapse Exponent ($\alpha$)** | `[0.9927445049613922, 0.9927445091577914]` | `[0.17912553320032645, 0.17912553320169838]` |
-| **Boundary-Slip Threshold ($\beta_c$)** | `[2.9934125479239455e-6, 2.993412547923949e-6]` | `[0.05999999999999996, 0.060000000000000026]` |
+| **Contraction Factor (`k < 1`)** | `[0.9998889955569699, 0.999888996761089]` | `[0.003616337056431174, 0.003616337056813516]` |
+| **Critical Depletion (`ν_c`)** | `[673.7199226581185, 673.7199229481622]` | `[1.8907114757286962, 1.8907114757306343]` |
+| **Collapse Exponent (`α`)** | `[0.9927445049613922, 0.9927445091577914]` | `[0.17912553320032645, 0.17912553320169838]` |
+| **Boundary-Slip Threshold (`β_c`)** | `[2.9934125479239455e-6, 2.993412547923949e-6]` | `[0.05999999999999996, 0.060000000000000026]` |
 | **Post-Impact Fee Capture (USD)** | `$24,372,371.50` (`[24372371.486769807, 24372371.5164266]`) | `$186,190.88` (`[186190.88178909474, 186190.88181092017]`) |
 | **Pre-Impact LVR Prevented (USD)** | *Calibrated on Synchronized CEX-DEX L2 Stream* | `$39,110.52` (`[39110.51929733738, 39110.51930266126]`) |
-| **Spectral Security Gap ($\delta > 0$, bps)** | `[8.881784197001251e-16, 8.881784197001252e-16]` | `[24.999999999999996, 25.000000000000004]` |
+| **Spectral Security Gap (`δ > 0`, bps)** | `[8.881784197001251e-16, 8.881784197001252e-16]` | `[24.999999999999996, 25.000000000000004]` |
 | **Signing Latency / `ZeroAllocGuard`** | `0` violations (`6,495,498` signed traces) | `16.51 µs` P50 / `39.02 µs` P99 · `0` violations |
 
 Full machine-verifiable summaries and SHA-256 digests are anchored in [`benchmarks/l1_long_horizon_summary.json`](benchmarks/l1_long_horizon_summary.json), [`benchmarks/l2_185_96h_stress_summary.json`](benchmarks/l2_185_96h_stress_summary.json), [`benchmarks/integrity_hashes.sha256`](benchmarks/integrity_hashes.sha256), and [`benchmarks/verify/verify_enclosures.py`](benchmarks/verify/verify_enclosures.py).

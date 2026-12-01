@@ -1,4 +1,4 @@
-# Non-Linear Continuum Mechanics of Concentrated Liquidity, Tick-Edge Manifold Collapse ($\nu_c$, $\alpha$), and Onsager Anomalous Dissipation Regularization ($\beta_c$)
+# Non-Linear Continuum Mechanics of Concentrated Liquidity, Tick-Edge Manifold Collapse (ν_c, α), and Onsager Anomalous Dissipation Regularization (β_c)
 
 | Metadata | Specification |
 | :--- | :--- |
@@ -32,7 +32,7 @@ where $p(\rho)$ is the effective execution-impact pressure (inversely proportion
 
 ---
 
-## 2. Critical Boundary Depletion ($\nu_c$) & Finite-Time Tick-Edge Collapse Scaling ($\alpha$)
+## 2. Critical Boundary Depletion (ν_c) & Finite-Time Tick-Edge Collapse Scaling (α)
 
 ### Lemma 2.1 (Loss of Smoothness at Piecewise-Constant Tick Discontinuities)
 *Suppose an initial liquidity profile $\rho_0(x) = \sum_{m \in \mathbb{Z}} L_m\,\mathbf{1}_{[x_m, x_{m+1})}(x)$ is piecewise constant with non-zero jump $[L]_m = L_m - L_{m-1} \neq 0$ at tick edge $x_m \in \partial\Omega_{\text{tick}}$. In the inviscid limit $\nu \to 0^+$, any directional orderflow crossing $x_m$ induces a weak Rankine-Hugoniot shock in the price velocity $u(x,t)$ with jump amplitude:*
@@ -43,7 +43,7 @@ $$
 
 **Proof.** Integrating the mass conservation law $\partial_t \rho + \partial_x(\rho u) = 0$ across an infinitesimal neighborhood $(x_m - \epsilon, x_m + \epsilon)$ moving with the tick-boundary crossing front velocity $s_m = \dot{x}_m$ gives the Rankine-Hugoniot jump condition $s_m [\rho]_m = [\rho u]_m$. Under constant dollar swap intensity $J = \rho u$ across the infinitesimal boundary step, $\rho^- u^- = \rho^+ u^+$, so $u^+ = (\rho^- / \rho^+) u^- = (L_{m-1}/L_m) u^-$, yielding $[u]_m = u^- (L_{m-1}/L_m - 1) \neq 0$ whenever $L_{m-1} \neq L_m$. Thus $u \notin C^1(\Omega)$ and gradients steepen without bound as $\nu \to 0^+$. $\blacksquare$
 
-### Theorem 2.2 (Critical Stretching Threshold $\nu_c$ & Log-Linear Collapse Scaling Law)
+### Theorem 2.2 (Critical Stretching Threshold ν_c & Log-Linear Collapse Scaling Law)
 *Let $\Lambda(t) > 0$ denote the maximal finite-time Lyapunov stretching rate (`ftle_max`) along directional swap trajectories, and let $\mathcal{C} = \{n : |\Delta\text{tick}_n| \ge \theta_{\text{tick}}\}$ denote the set of tick-edge manifold collapse transitions. When local stretching exceeds the critical boundary-depletion threshold $\nu_c := \mathbb{E}[\Lambda \mid \mathcal{C}]$, tick displacement obeys the scale-invariant power law:*
 
 $$
@@ -62,9 +62,9 @@ In an unregularized pool ($\beta = 0$), constant-flux crossing yields linear vel
 
 ---
 
-## 3. Onsager Anomalous LVR Dissipation & Dynamic Fee Boundary-Slip Regularization ($\beta \ge \beta_c$)
+## 3. Onsager Anomalous LVR Dissipation & Dynamic Fee Boundary-Slip Regularization (β ≥ β_c)
 
-### Theorem 2.3 (Anomalous Inviscid LVR Dissipation in the Vanishing-Depth Limit $\nu \to 0^+$)
+### Theorem 2.3 (Anomalous Inviscid LVR Dissipation in the Vanishing-Depth Limit ν → 0⁺)
 *Let $u^\nu$ satisfy the regularized liquidity momentum equation over tick domain $\Omega$. If the log-price process exhibits Besov/Hölder regularity $u \in L^3(0,T; B^{h}_{3,\infty}(\Omega))$ with exponent $h \le 1/3$ (in particular, Brownian semimartingales with $h = 1/2 - \epsilon$ coupled to bounded-variation step-function liquidity $\rho \in BV(\Omega)$), then the total LVR energy dissipation rate $\mathcal{E}_{\text{LVR}}^\nu(t)$ remains strictly bounded away from zero even as LP replenishment diffusivity vanishes:*
 
 $$
@@ -79,7 +79,7 @@ $$
 
 Because piecewise-constant tick liquidity $\rho \in BV$ has $L^3$-Besov regularity $h_\rho = 1/3$ across step discontinuities, and unmitigated rough price jumps satisfy $h_u \le 1/3$, the combined exponent satisfies $h_\rho + 2 h_u \le 1$. Consequently, the cross-scale flux $\Pi_\ell$ does not vanish as $\ell \to 0$, forcing strictly positive anomalous LVR dissipation independently of $\nu \to 0^+$. $\blacksquare$
 
-### Theorem 2.4 (Navier-Slip Dynamic Fee Regularization Threshold $\beta \ge \beta_c$)
+### Theorem 2.4 (Navier-Slip Dynamic Fee Regularization Threshold β ≥ β_c)
 *Define the dimensionless boundary-slip fee coupling $\beta_n := \gamma_n / |\Delta_n|$ for toxic swaps with $|\Delta_n| > 1\,\text{bps}$, and let $\beta_c := \inf_{n \in \mathcal{I}_{\text{tox}}, |\Delta_n| > 1} \beta_n$. Whenever on-chain dynamic fee enforcement maintains $\beta_n \ge \beta_c > 0$, the boundary dissipation term absorbs the commutator defect at tick edges and guarantees strictly positive net fee capture:*
 
 $$
@@ -98,13 +98,13 @@ All scale-invariant continuum constants ($\nu_c$, $\alpha$, $\beta_c$) and calib
 
 | Continuum / Economic Parameter | Ethereum Mainnet L1 (Jan–May 2026) | Arbitrum One L2 (`185.96 hrs` Stress) |
 | :--- | :---: | :---: |
-| **Verified Swaps ($N$)** | `6,495,498` (`blocks 24,136,053–25,218,797`) | `549,155` (`237,327` strict institutional) |
-| **Manifold Collapse Events ($|\mathcal{C}|$)** | `2,758,541` (`42.47%`) | `6,407` (`1.17%`) |
-| **Critical Depletion $\nu_c$ $[lo, hi]$** | `[673.7199226581185, 673.7199229481622]` | `[1.8907114757286962, 1.8907114757306343]` |
-| **Collapse Scaling Exponent $\alpha$ $[lo, hi]$** | `[0.9927445049613922, 0.9927445091577914]` | `[0.17912553320032645, 0.17912553320169838]` |
-| **Boundary-Slip Threshold $\beta_c$ $[lo, hi]$** | `[2.9934125479239455e-6, 2.993412547923949e-6]` | `[0.05999999999999996, 0.060000000000000026]` |
-| **Post-Impact Fee Capture (USD) $[lo, hi]$** | `[24372371.486769807, 24372371.5164266]` (`$24,372,371.50`) | `[186190.88178909474, 186190.88181092017]` (`$186,190.88`) |
-| **Pre-Impact LVR Prevented (USD) $[lo, hi]$** | *N/A — Calibrated on Synchronized CEX-DEX L2 Stream* | `[39110.51929733738, 39110.51930266126]` (`$39,110.52`) |
+| **Verified Swaps (N)** | `6,495,498` (`blocks 24,136,053–25,218,797`) | `549,155` (`237,327` strict institutional) |
+| **Manifold Collapse Events (N_C)** | `2,758,541` (`42.47%`) | `6,407` (`1.17%`) |
+| **Critical Depletion ν_c [lo, hi]** | `[673.7199226581185, 673.7199229481622]` | `[1.8907114757286962, 1.8907114757306343]` |
+| **Collapse Scaling Exponent α [lo, hi]** | `[0.9927445049613922, 0.9927445091577914]` | `[0.17912553320032645, 0.17912553320169838]` |
+| **Boundary-Slip Threshold β_c [lo, hi]** | `[2.9934125479239455e-6, 2.993412547923949e-6]` | `[0.05999999999999996, 0.060000000000000026]` |
+| **Post-Impact Fee Capture (USD) [lo, hi]** | `[24372371.486769807, 24372371.5164266]` (`$24,372,371.50`) | `[186190.88178909474, 186190.88181092017]` (`$186,190.88`) |
+| **Pre-Impact LVR Prevented (USD) [lo, hi]** | *N/A — Calibrated on Synchronized CEX-DEX L2 Stream* | `[39110.51929733738, 39110.51930266126]` (`$39,110.52`) |
 | **`ZeroAllocGuard` Heap Violations** | `0` | `0` |
 
 ### Empirical Physical Interpretation
