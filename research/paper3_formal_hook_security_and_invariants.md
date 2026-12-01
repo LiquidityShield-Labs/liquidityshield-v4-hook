@@ -38,7 +38,7 @@ Canonical dynamic-fee payloads must satisfy `hookData.length == CANONICAL_HOOK_D
 ## 2. Formal Safety & Liveness Theorems (`INV-01` through `INV-05`)
 
 ### Theorem 3.1 (`INV-01`: Zero LP Principal Custody & ERC-6909 Claim Isomorphism)
-*Along every reachable execution trace of $\mathcal{M}$ starting from $q_0$, (a) neither `LiquidityShieldV4Hook` nor `AdaptiveFeeHookVerifier` ever holds LP principal tokens or unencumbered native ETH ($\text{balance}_{\text{ETH}} = 0$), and (b) claimable protocol fee accounting is strictly isomorphic to ERC-6909 balances inside `PoolManager`:*
+> Along every reachable execution trace of $\mathcal{M}$ starting from $q_0$, (a) neither `LiquidityShieldV4Hook` nor `AdaptiveFeeHookVerifier` ever holds LP principal tokens or unencumbered native ETH ($\text{balance}_{\text{ETH}} = 0$), and (b) claimable protocol fee accounting is strictly isomorphic to ERC-6909 balances inside `PoolManager`:
 
 $$
 \forall c \in \text{Currency}, \qquad \texttt{accruedProtocolFeesByCurrency}[c] = \texttt{poolManager.balanceOf}(\texttt{address(hook)}, \text{id}(c)).
@@ -47,13 +47,13 @@ $$
 **Proof.** Neither contract implements `receive()` or `fallback()`, and `LiquidityShieldV4Hook` executes zero ERC-20 `transfer`, `transferFrom`, or `approve` calls. Because all `modifyLiquidity` and `donate` callbacks are disabled in `0x00C4` and revert `HookNotImplemented()`, LP capital never transits the hook. In `afterSwap`, when `protocolFeeAmount > 0`, the hook invokes `poolManager.mint(address(this), id(c), protocolFeeAmount)` and increments `accruedProtocolFeesByCurrency[c]` by the identical integer `protocolFeeAmount` before returning `SafeCast.toInt128(protocolFeeAmount)`. Conversely, `claimProtocolFees(c, amount)` checks `amount <= accruedProtocolFeesByCurrency[c]`, decrements `accruedProtocolFeesByCurrency[c]` by `amount` prior to external calls (`nonReentrant`), sets `_UNLOCK_AUTHORIZED_SLOT = 1` in EIP-1153 transient storage, and executes `poolManager.burn` + `poolManager.take` inside `unlockCallback` before resetting `_UNLOCK_AUTHORIZED_SLOT = 0`. By induction on every reachable transition, equality holds identically. $\blacksquare$
 
 ### Theorem 3.2 (`INV-02` & `INV-03`: Total Fee Lattice Invariance & Atomic Zero-Double-Charge Split)
-*For every governance transition and every swap execution under $\mathcal{M}$, the fee configuration satisfies the strict lattice ordering:*
+> For every governance transition and every swap execution under $\mathcal{M}$, the fee configuration satisfies the strict lattice ordering:
 
 $$
-0 \le \texttt{minFeePips} \le \texttt{defaultPoolFeeBps} \le \texttt{maxFeePips} \le \texttt{MAX\_FEE\_PIPS} = 1{,}000{,}000,
+0 \le \texttt{minFeePips} \le \texttt{defaultPoolFeeBps} \le \texttt{maxFeePips} \le \texttt{MAX\textunderscore FEE\textunderscore PIPS} = 1{,}000{,}000,
 $$
 
-*and `protocolFeeShareBps <= MAX_PROTOCOL_SHARE_BPS = 5_000` (`50.00%`). On every signed swap, the total effective fee charged across `beforeSwap` and `afterSwap` equals `clampedFeePips` with zero double-charging:*
+> and `protocolFeeShareBps <= MAX_PROTOCOL_SHARE_BPS = 5_000` (`50.00%`). On every signed swap, the total effective fee charged across `beforeSwap` and `afterSwap` equals `clampedFeePips` with zero double-charging:
 
 $$
 \texttt{lpFeePips} + \texttt{protocolFeePips} = \texttt{clampedFeePips} \in [\texttt{minFeePips}, \texttt{maxFeePips}].
@@ -62,12 +62,12 @@ $$
 **Proof.** Constructor invariants and owner setters (`setMinFeePips`, `setDefaultPoolFeeBps`, `setMaxFeePips`, `setProtocolFeeConfig`) revert on any violation of the lattice inequalities or `MAX_PROTOCOL_SHARE_BPS = 5_000`. Inside `verifyFeeOverrideAndSplit`, `clampedFeePips = clamp(rawFeePips, minFeePips, maxFeePips)`. Integer truncation computes `protocolFeePips = (clampedFeePips * protocolFeeShareBps) / 10_000`, which satisfies `0 <= protocolFeePips <= clampedFeePips / 2` because `protocolFeeShareBps <= 5_000`. Defining `lpFeePips = clampedFeePips - protocolFeePips` guarantees `lpFeePips + protocolFeePips == clampedFeePips` exactly in $\mathbb{Z}_{\ge 0}$. `beforeSwap` returns `lpFeePips | OVERRIDE_FEE_FLAG` so `PoolManager` assesses only `lpFeePips` for LPs, while `afterSwap` assesses `protocolFeePips` on the executed unspecified delta. $\blacksquare$
 
 ### Theorem 3.3 (`INV-04`: Multi-Dimensional EIP-712 Domain Binding, EIP-2 Canonical Low-s & Monotonic Nonce Non-Replayability)
-*Assuming `secp256k1` Existential Unforgeability under Chosen Message Attacks (EUF-CMA) and `keccak256` collision resistance, no PPT adversary can reuse or cross-domain replay a valid `DynamicFeeOverride` attestation across distinct chain IDs (including post-fork `block.chainid`), `PoolManager` addresses, `PoolId`s, expired blocks/timestamps, or malleable $(r, n-s)$ ECDSA signatures.*
+> Assuming `secp256k1` Existential Unforgeability under Chosen Message Attacks (EUF-CMA) and `keccak256` collision resistance, no PPT adversary can reuse or cross-domain replay a valid `DynamicFeeOverride` attestation across distinct chain IDs (including post-fork `block.chainid`), `PoolManager` addresses, `PoolId`s, expired blocks/timestamps, or malleable $(r, n-s)$ ECDSA signatures.
 
 **Proof.** `AdaptiveFeeHookVerifier.DOMAIN_SEPARATOR()` dynamically recomputes `_buildDomainSeparator(block.chainid)` whenever `block.chainid != _CACHED_CHAIN_ID`, binding `verifyingContract = address(this)`. `hashDynamicFeeOverride` hashes all 7 fields including `chainId`, `pool`, and `poolId`. `_validateOverrideEnvelope` requires `overrideData.chainId == block.chainid`, `overrideData.pool == _authorizedPool` (`address(poolManager)`), `overrideData.poolId == expectedPoolId != 0`, `block.number <= validUntilBlock`, `block.timestamp * 1000 <= validUntilTimestampMs`, `nonce != 0`, `nonce >= minValidNonce[poolId]`, and `!usedNonces[poolId][nonce]`. `_recoverAuthorizedSigner` enforces `signature65.length == 65`, `uint256(s) <= SECP256K1N_HALF` (EIP-2 malleability elimination), `v in {27, 28}`, and `authorizedSigners[ecrecover(digest, v, r, s)]`. `_applyFeeOverride` marks `usedNonces[poolId][nonce] = true` atomically upon verification, rendering replay impossible. $\blacksquare$
 
 ### Theorem 3.4 (`INV-05`: Unconditional `beforeSwap` Fail-Safe Liveness & Transient Hygiene)
-*For every dynamic-fee pool (`key.fee.isDynamicFee() == true`), for any arbitrary calldata $\texttt{hookData} \in \{0,1\}^*$, `LiquidityShieldV4Hook.beforeSwap` invoked by `PoolManager` never reverts and leaves transient storage cleanly cleared whenever fallback triggers:*
+> For every dynamic-fee pool (`key.fee.isDynamicFee() == true`), for any arbitrary calldata $\texttt{hookData} \in \{0,1\}^*$, `LiquidityShieldV4Hook.beforeSwap` invoked by `PoolManager` never reverts and leaves transient storage cleanly cleared whenever fallback triggers:
 
 $$
 \forall \texttt{hookData} \in \{0,1\}^*, \quad \texttt{beforeSwap}(\cdot, \cdot, \cdot, \texttt{hookData}) \Downarrow (\texttt{selector}, \Delta_0, \gamma_{\text{out}} | \texttt{0x400000}).
@@ -86,7 +86,7 @@ $$
 $$
 
 ### Theorem 3.5 (Strict Positivity of the Defensive Fee Separation Gap δ > 0)
-*Consider the 2-state regime transition kernel $P$ between calm baseline state $q_{\text{calm}}$ ($\gamma = \gamma_{\text{base}}$) and active defensive override state $q_{\text{def}}$ ($\gamma \ge \gamma_{\text{base}} + \delta$). Whenever $\delta > 0$, the observable fee operator $\Gamma = \operatorname{diag}(\gamma_{\text{base}}, \gamma_{\text{def}})$ admits a strictly positive spectral gap $\lambda_2(\Gamma) - \lambda_1(\Gamma) \ge \delta > 0$, ensuring unambiguous cryptographic separation between fallback baseline flow and attested toxic-regime protection.*
+> Consider the 2-state regime transition kernel $P$ between calm baseline state $q_{\text{calm}}$ ($\gamma = \gamma_{\text{base}}$) and active defensive override state $q_{\text{def}}$ ($\gamma \ge \gamma_{\text{base}} + \delta$). Whenever $\delta > 0$, the observable fee operator $\Gamma = \operatorname{diag}(\gamma_{\text{base}}, \gamma_{\text{def}})$ admits a strictly positive spectral gap $\lambda_2(\Gamma) - \lambda_1(\Gamma) \ge \delta > 0$, ensuring unambiguous cryptographic separation between fallback baseline flow and attested toxic-regime protection.
 
 **Proof.** Because `DynamicFeeApplied` is emitted exclusively in `afterSwap` when `_consumePendingFeeMeta(poolIdRaw)` observes an active EIP-1153 transient slot with verified `nonce != 0`, whereas `DefensiveFeeFallbackTriggered` is emitted in `beforeSwap` with `protocolFeePips = 0` and transient state zeroed, the two event classes occupy disjoint state transitions. The eigenvalue separation of $\Gamma$ over $\mathcal{I}_{\text{active}}$ equals $\inf_{n \in \mathcal{I}_{\text{active}}} (\gamma_n - \gamma_{\text{base}}) = \delta > 0$. $\blacksquare$
 

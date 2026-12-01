@@ -42,13 +42,13 @@ Let $f_{\text{base}} > 0$ denote the static baseline pool fee (e.g., `5 bps` = `
 Automated LP vault protocols (such as `Arrakis`, `Gamma`, and `Bunni` range-management architectures) attempt to mitigate stale-quote exposure by monitoring off-chain price feeds and submitting `modifyLiquidity` (`burn` + `mint`) transactions to recenter tick ranges around $S_t$. Under PBS and priority-fee block auctions, this reactive control loop faces an irreducible ordering asymmetry.
 
 ### Lemma 1.1 (Priority-Auction Subordination of Post-Facto Range Shifting)
-*Consider an asynchronous vault keeper observing an external price jump at continuous time $t_* \in (\tau_{n-1}, \tau_n)$ that generates gross arbitrageable surplus $\Pi_{\text{arb}}(\Delta_n) > 0$ against a passive pool of local depth $L$. Suppose the keeper must broadcast a reactive state-mutating rebalance transaction $T_{\text{reb}}$ over the public or private mempool after observing $t_*$. Then for any equilibrium block auction at epoch $\tau_n$, a searcher submitting an arbitrage swap $T_{\text{arb}}$ captures priority position $0$ ahead of $T_{\text{reb}}$ whenever:*
+> Consider an asynchronous vault keeper observing an external price jump at continuous time $t_* \in (\tau_{n-1}, \tau_n)$ that generates gross arbitrageable surplus $\Pi_{\text{arb}}(\Delta_n) > 0$ against a passive pool of local depth $L$. Suppose the keeper must broadcast a reactive state-mutating rebalance transaction $T_{\text{reb}}$ over the public or private mempool after observing $t_*$. Then for any equilibrium block auction at epoch $\tau_n$, a searcher submitting an arbitrage swap $T_{\text{arb}}$ captures priority position $0$ ahead of $T_{\text{reb}}$ whenever:
 
 $$
 \Pi_{\text{arb}}(\Delta_n) - C_{\text{gas}}(T_{\text{arb}}) > V_{\text{save}}(T_{\text{reb}}) - C_{\text{gas}}(T_{\text{reb}}),
 $$
 
-*where $V_{\text{save}}(T_{\text{reb}})$ is the marginal LVR avoided by the vault and $C_{\text{gas}}(\cdot)$ denotes baseline execution gas cost.*
+> where $V_{\text{save}}(T_{\text{reb}})$ is the marginal LVR avoided by the vault and $C_{\text{gas}}(\cdot)$ denotes baseline execution gas cost.
 
 **Proof.** At block epoch $\tau_n$, the block builder solves the integer knapsack problem over candidate bundles $\mathcal{B} = \{T_{\text{arb}}, T_{\text{reb}}, \dots\}$ to maximize total priority tip + MEV extraction $R(\mathcal{B})$. Because $T_{\text{reb}}$ cancels the stale-price mispricing before $T_{\text{arb}}$ executes, the two transactions are mutually exclusive with respect to the surplus $\Pi_{\text{arb}}(\Delta_n)$: placing $T_{\text{arb}} \prec T_{\text{reb}}$ yields builder revenue bounded above by $\Pi_{\text{arb}}(\Delta_n) - C_{\text{gas}}(T_{\text{arb}})$, whereas placing $T_{\text{reb}} \prec T_{\text{arb}}$ collapses the arbitrage margin and caps keeper willingness-to-pay at the avoided marginal LP loss $V_{\text{save}}(T_{\text{reb}}) - C_{\text{gas}}(T_{\text{reb}})$. Since LPs face an added `burn + mint` gas overhead $C_{\text{gas}}(T_{\text{reb}}) > C_{\text{gas}}(T_{\text{arb}})$ and reactive keepers internalize only a single vault's share of pool liquidity ($V_{\text{save}} \le \Pi_{\text{arb}}$), we strictly have $\Pi_{\text{arb}} - C_{\text{gas}}(T_{\text{arb}}) > V_{\text{save}} - C_{\text{gas}}(T_{\text{reb}})$ on every toxic jump above gas threshold. Consequently, $T_{\text{arb}} \prec T_{\text{reb}}$ in every revenue-maximizing builder ordering, forcing the vault to realize the LVR loss prior to rebalancing. $\blacksquare$
 
@@ -73,7 +73,7 @@ $$
 $$
 
 ### Theorem 1.2 (Adjoint Adversarial MEV Extraction Bound)
-*For any swap $n$ executed against a pool of instantaneous local liquidity $L_n > 0$ at tick $i_n$ with pre-swap price $P_{\tau_n^-}$ and external reference $S_{\tau_n}$, let $q^*(S_{\tau_n}, P_{\tau_n^-}, \gamma_n)$ be the arbitrageur's profit-maximizing trade size. The net adversarial MEV extraction $\Pi_{\text{MEV}}(n)$ satisfies the adjoint first-order bound:*
+> For any swap $n$ executed against a pool of instantaneous local liquidity $L_n > 0$ at tick $i_n$ with pre-swap price $P_{\tau_n^-}$ and external reference $S_{\tau_n}$, let $q^*(S_{\tau_n}, P_{\tau_n^-}, \gamma_n)$ be the arbitrageur's profit-maximizing trade size. The net adversarial MEV extraction $\Pi_{\text{MEV}}(n)$ satisfies the adjoint first-order bound:
 
 $$
 0 \le \Pi_{\text{MEV}}(n) \le \frac{L_n \sqrt{P_{\tau_n^-}}}{2} \left(\left(\frac{(\mathcal{T}_\gamma \Delta)_n}{10^4}\right)^2 + \mathcal{O}\!\left(\left(\frac{(\mathcal{T}_\gamma \Delta)_n}{10^4}\right)^3\right)\right).
@@ -82,13 +82,13 @@ $$
 **Proof.** Let $u = \ln(S_{\tau_n} / P_{\tau_n^-})$ with $|u| = \Delta_n \cdot 10^{-4}$ and fee factor $\phi_n = 1 - \gamma_n \cdot 10^{-4}$. By KKT optimality on the constant-product local curve $x y = L_n^2$, an arbitrageur executes a non-zero swap if and only if $|u| > -\ln \phi_n \approx \gamma_n \cdot 10^{-4}$, i.e., $(\mathcal{T}_\gamma \Delta)_n > 0$. Evaluating the adjoint sensitivity $\frac{\partial \Pi_{\text{MEV}}}{\partial (\Delta_n)}$ along the optimal trade trajectory $q^*$ gives $\frac{\partial \Pi_{\text{MEV}}}{\partial u_{\text{net}}} = L_n \sqrt{P_{\tau_n^-}}\,u_{\text{net}} + \mathcal{O}(u_{\text{net}}^2)$ where $u_{\text{net}} = (\mathcal{T}_\gamma \Delta)_n \cdot 10^{-4}$. Integrating from $0$ to $u_{\text{net}}$ yields the quadratic bound above. In particular, whenever $\gamma_n \ge \Delta_n$, $(\mathcal{T}_\gamma \Delta)_n = 0$ and $\Pi_{\text{MEV}}(n) = 0$ identically. $\blacksquare$
 
 ### Theorem 1.3 (Strict L¹ Contraction on Active Toxic Support)
-*Suppose $\mathcal{I}_{\text{tox}} \neq \emptyset$ with strictly positive aggregate divergence $\|\Delta\|_{\ell^1(\mathcal{I}_{\text{tox}})} = \sum_{n \in \mathcal{I}_{\text{tox}}} \Delta_n > 0$, and suppose the on-chain governance lower bound satisfies $\gamma_{\min} > 0$. Define the empirical $L^1$ contraction factor:*
+> Suppose $\mathcal{I}_{\text{tox}} \neq \emptyset$ with strictly positive aggregate divergence $\|\Delta\|_{\ell^1(\mathcal{I}_{\text{tox}})} = \sum_{n \in \mathcal{I}_{\text{tox}}} \Delta_n > 0$, and suppose the on-chain governance lower bound satisfies $\gamma_{\min} > 0$. Define the empirical $L^1$ contraction factor:
 
 $$
 k := \frac{\|\mathcal{T}_\gamma \Delta\|_{\ell^1(\mathcal{I}_{\text{tox}})}}{\|\Delta\|_{\ell^1(\mathcal{I}_{\text{tox}})}} = \frac{\sum_{n \in \mathcal{I}_{\text{tox}}} \max(0,\, \Delta_n - \gamma_n)}{\sum_{n \in \mathcal{I}_{\text{tox}}} \Delta_n}.
 $$
 
-*Then $k$ satisfies the strict contraction inequality $0 \le k < 1$. Consequently, on the active toxic subspace, iterated pricing error contraction is bounded geometrically by $k^m \to 0$ as $m \to \infty$ with unique fixed point $0$ by the Banach Fixed-Point Theorem.*
+> Then $k$ satisfies the strict contraction inequality $0 \le k < 1$. Consequently, on the active toxic subspace, iterated pricing error contraction is bounded geometrically by $k^m \to 0$ as $m \to \infty$ with unique fixed point $0$ by the Banach Fixed-Point Theorem.
 
 **Proof.** Since $\gamma_n \ge \gamma_{\min} > 0$ and $\Delta_n > 0$ for every $n \in \mathcal{I}_{\text{tox}}$, we have for each index $n$:
 
