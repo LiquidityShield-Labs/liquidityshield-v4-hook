@@ -129,7 +129,12 @@ liquidityshield-v4-hook/
 │   │   ├── Invariants.t.sol                                      # Stateful invariant suite (INV-01..INV-05, 32,768 calls)
 │   │   └── Fuzzing.t.sol                                         # Property-based fuzz & boundary test suite
 │   └── script/
-│       └── VerifyDeployment.s.sol                                # Deterministic Mainnet deployment verifier
+│       ├── VerifyDeployment.s.sol                                # Deterministic Mainnet deployment verifier
+│       ├── DeployAndVerifyTestnet.s.sol                          # Public testnet CREATE2 deployer & 5-scenario verifier
+│       └── FallbackTestnetPoolManager.sol                        # Isolated local Anvil fallback PoolManager
+├── scripts/
+│   ├── run-testnet-live.sh                                       # One-command --dry-run (Anvil fork) & --live testnet runner
+│   └── generate-testnet-proof.mjs                                # Broadcast artifact parser -> docs/TESTNET_PROOF.md
 ├── benchmarks/
 │   ├── README.md                                                 # Dual-regime methodology & SHA-256 verification guide
 │   ├── l1_long_horizon_summary.json                              # Ethereum Mainnet L1 summary (6,495,498 verified swaps)
@@ -141,7 +146,8 @@ liquidityshield-v4-hook/
 ├── docs/
 │   ├── ARCHITECTURE.md                                           # Separation of powers, 384B hookData & EIP-1153 layout
 │   ├── SECURITY_MODEL.md                                         # Adversarial threat matrix & Slither v0.11.6 disposition
-│   └── INTEGRATION_GUIDE.md                                      # Pool init, hookData encoding & event indexing guide
+│   ├── INTEGRATION.md                                            # Institutional integration spec, invariants & gas benchmarks
+│   └── TESTNET_PROOF.md                                          # Automated public testnet / dry-run cryptographic proof
 └── research/
     ├── README.md                                                 # Quantitative Research Hub & publication index
     ├── paper1_execution_latency_and_contraction.md               # Paper 01: Latency Asymmetry & Banach Contraction (k < 1)
@@ -168,6 +174,18 @@ forge fmt --check
 forge build --sizes
 forge test -vvv
 forge snapshot --check
+```
+
+### Public Testnet Pipeline (`$0` Cost)
+
+See [`docs/INTEGRATION.md`](docs/INTEGRATION.md) for the full institutional integration specification and [`.env.example`](.env.example) for faucet setup:
+
+```bash
+# 1. Local Anvil fork dry-run ($0 cost, executes deployment + all 5 scenarios)
+bash scripts/run-testnet-live.sh --dry-run
+
+# 2. Live public testnet broadcast + proof generation (Base Sepolia / Arbitrum Sepolia)
+bash scripts/run-testnet-live.sh --live
 ```
 
 ---

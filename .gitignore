@@ -6,8 +6,13 @@ contracts/broadcast/
 # Environment & secrets
 .env
 .env.*
+!.env.example
+contracts/.env
+contracts/.env.*
+!contracts/.env.example
 *.pem
 *.key
+.anvil*.log
 
 # OS & editor files
 .DS_Store
