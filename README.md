@@ -92,6 +92,30 @@ Full machine-verifiable summaries and SHA-256 digests are anchored in [`benchmar
 
 ---
 
+## Quantitative Research Monographs (`Papers I–V`)
+
+All five monographs in the series are archived under open-access Zenodo DOIs, verified via `2^-53` ULP IEEE 754 directed outward-rounding interval arithmetic across **`7,281,940`** certified events (`6,495,498` L1 + `549,155` L2 + `237,287` continuous 7-day cross-stratum stream observations), and bound to SHA-256 manifests:
+
+| # | Canonical Monograph Title | Date | Zenodo DOI | Verification & Enclosure | Interactive Observatory |
+| :---: | :--- | :---: | :---: | :---: | :---: |
+| **I** | [Sub-Block Execution Latency, Continuous-Time CEX-DEX Divergence, and Banach Contraction ($k < 1$) via Atomic `beforeSwap` Attestations](research/paper1_execution_latency_and_contraction.md) | Dec 3, 2026 | [`10.5281/zenodo.24729226`](https://doi.org/10.5281/zenodo.24729226) | SHA-256 Verified · `l1/l2_summary.json` | [Read Paper I](https://liquidityshield.io/research/paper-1) |
+| **II** | [Non-Linear Continuum Mechanics of Concentrated Liquidity, Tick-Edge Manifold Collapse ($\nu_c, \alpha$), and Onsager Anomalous Dissipation Regularization ($\beta_c$)](research/paper2_boundary_depletion_and_onsager_dissipation.md) | Dec 3, 2026 | [`10.5281/zenodo.24729226`](https://doi.org/10.5281/zenodo.24729226) | SHA-256 Verified · `l1/l2_summary.json` | [Read Paper II](https://liquidityshield.io/research/paper-2) |
+| **III** | [Formal Security Invariants, Spectral Security Gap ($\delta > 0$), Bounded Dynamic Fee Envelopes, and Non-Custodial Liveness Guarantees for Institutional Uniswap v4 Hooks](research/paper3_formal_hook_security_and_invariants.md) | Dec 3, 2026 | [`10.5281/zenodo.24729226`](https://doi.org/10.5281/zenodo.24729226) | SHA-256 Verified · `348 / 348` Suites | [Read Paper III](https://liquidityshield.io/research/paper-3) |
+| **IV** | [Causal Rupture Geometry, Homotopy Coherence Obstructions, and Quantized Information Flux on Multi-Scale Discrete Spaces](research/paper-4/paper4.md) | Dec 3, 2026 | [`10.5281/zenodo.24789599`](https://doi.org/10.5281/zenodo.24789599) | SHA-256 Verified · [`enclosures_paper4.json`](research/paper-4/enclosures_paper4.json) | [Read Paper IV](https://liquidityshield.io/research/paper-4) |
+| **V** | [Wealth Ergodicity Bounds and Entropic Volatility Drag: An Impossibility Theorem for Promised Cumulative Returns in Algorithmic Asset Management](research/paper-5/paper5.md) | Dec 3, 2026 | [`10.5281/zenodo.24790595`](https://doi.org/10.5281/zenodo.24790595) | SHA-256 Verified · [`enclosures_paper5.json`](research/paper-5/enclosures_paper5.json) | [Read Paper V](https://liquidityshield.io/research/paper-5) |
+
+---
+
+## Protocol Alignment: Uniswap v4 Hook Rulesets & Non-Custodial Safety
+
+**Paper III** (*Formal Security Invariants, Spectral Security Gap ($\delta > 0$), Bounded Dynamic Fee Envelopes, and Non-Custodial Liveness Guarantees*) formalizes the exact safety boundary required for institutional deployment on the **Uniswap v4** dynamic fee adapter (`V4FeeAdapter` / `getProtocolFee`) framework and emerging **Hook Rulesets** standards:
+
+- **Adapter & Fee-Override Compatibility:** `LiquidityShieldV4Hook` implements the canonical `0x00C4` swap-only callback mask (`beforeSwap`, `afterSwap`, `afterSwapReturnDelta`), returning the packed `lpFeePips | OVERRIDE_FEE_FLAG` directly inside `beforeSwap` while isolating protocol fee splits via `getProtocolFee`-compatible ERC-6909 accrual in `afterSwap` (`INV-03`).
+- **Cryptographic Ruleset Enforcement (`INV-02` & `INV-04`):** Off-chain `DynamicFeeOverride` attestations are strictly subordinated to on-chain governance ceilings (`minFeePips <= defaultPoolFeeBps <= maxFeePips <= 1_000_000`), replay-protected across `chainId`, `poolId`, expiry, and nonces, and verified without holding any LP principal (`INV-01`).
+- **Deterministic Fail-Safe Liveness (`INV-05`):** Any invalid, expired, or empty `hookData` payload triggers a non-reverting `try/catch` fallback to `defaultPoolFeeBps`, satisfying Hook Ruleset liveness guarantees under arbitrary oracle outages.
+
+---
+
 ## Hard Safety Invariants Matrix
 
 | ID | Invariant | On-Chain Enforcement | Verification |
@@ -149,10 +173,12 @@ liquidityshield-v4-hook/
 │   ├── INTEGRATION.md                                            # Institutional integration spec, invariants & gas benchmarks
 │   └── TESTNET_PROOF.md                                          # Automated public testnet / dry-run cryptographic proof
 └── research/
-    ├── README.md                                                 # Quantitative Research Hub & publication index
+    ├── README.md                                                 # Quantitative Research Hub & publication index (Papers I-V)
     ├── paper1_execution_latency_and_contraction.md               # Paper 01: Latency Asymmetry & Banach Contraction (k < 1)
     ├── paper2_boundary_depletion_and_onsager_dissipation.md      # Paper 02: Boundary Depletion (nu_c, alpha) & Onsager LVR
     ├── paper3_formal_hook_security_and_invariants.md             # Paper 03: Formal Hook Invariants & Spectral Gap (delta > 0)
+    ├── paper-4/                                                  # Paper 04: Causal Rupture Geometry & Homotopy Coherence
+    ├── paper-5/                                                  # Paper 05: Wealth Ergodicity Bounds & Volatility Drag
     └── latex/                                                    # Self-contained IEEE/arXiv/SSRN .tex manuscripts
 ```
 
@@ -162,6 +188,8 @@ liquidityshield-v4-hook/
 
 ```bash
 python benchmarks/verify/verify_enclosures.py
+python research/paper-4/verify/verify_paper4.py
+python research/paper-5/verify/verify_paper5.py
 cd contracts && forge test -vvv
 ```
 
@@ -190,4 +218,4 @@ bash scripts/run-testnet-live.sh --live
 
 ---
 
-**Official Website:** [https://liquidityshield.io](https://liquidityshield.io) · **Contact:** `contact@liquidityshield.io`
+**Official Website:** [https://liquidityshield.io](https://liquidityshield.io) · **Contact:** `research@liquidityshield.io`

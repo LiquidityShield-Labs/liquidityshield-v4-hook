@@ -1,17 +1,17 @@
 cff-version: 1.2.0
-title: "LiquidityShield v4: Non-Custodial, Cryptographically Bounded Liquidity Defense Layer for Uniswap v4"
-message: "If you use the LiquidityShield v4 smart contracts, empirical benchmarks, or quantitative research manuscripts, please cite this repository as below."
+title: "LiquidityShield v4: Non-Custodial, Cryptographically Bounded Liquidity Defense Layer & Quantitative Microstructure Series (Papers I–V)"
+message: "If you use the LiquidityShield v4 smart contracts, empirical benchmarks, or quantitative research monographs (Papers I-V), please cite this repository and the corresponding Zenodo DOIs below."
 type: software
 authors:
-  - name: "LiquidityShield Labs Quantitative Research"
+  - name: "Quantitative Mathematics & Market Microstructure Research Group (LiquidityShield Labs)"
     email: "research@liquidityshield.io"
     website: "https://liquidityshield.io"
 repository-code: "https://github.com/LiquidityShield-Labs/liquidityshield-v4-hook"
-url: "https://liquidityshield.io"
+url: "https://liquidityshield.io/research/"
 license: MIT
-version: "1.1.0"
+version: "1.2.0"
 doi: "10.5281/zenodo.24729226"
-date-released: "2026-12-01"
+date-released: "2026-12-03"
 keywords:
   - uniswap-v4
   - automated-market-maker
@@ -20,23 +20,42 @@ keywords:
   - eip-712
   - formal-verification
   - interval-arithmetic
-  - mev-mitigation
+  - cech-cohomology
+  - ergodicity-economics
+  - jump-diffusion
 references:
   - type: article
     title: "Sub-Block Execution Latency, Continuous-Time CEX-DEX Divergence, and Banach Contraction (k < 1) via Atomic beforeSwap Attestations"
     authors:
       - name: "LiquidityShield Labs Quantitative Research"
     year: 2026
-    url: "https://github.com/LiquidityShield-Labs/liquidityshield-v4-hook/blob/main/research/paper1_execution_latency_and_contraction.md"
+    doi: "10.5281/zenodo.24729226"
+    url: "https://liquidityshield.io/research/paper-1"
   - type: article
     title: "Non-Linear Continuum Mechanics of Concentrated Liquidity, Tick-Edge Manifold Collapse (nu_c, alpha), and Onsager Anomalous Dissipation Regularization (beta_c)"
     authors:
       - name: "LiquidityShield Labs Quantitative Research"
     year: 2026
-    url: "https://github.com/LiquidityShield-Labs/liquidityshield-v4-hook/blob/main/research/paper2_boundary_depletion_and_onsager_dissipation.md"
+    doi: "10.5281/zenodo.24729226"
+    url: "https://liquidityshield.io/research/paper-2"
   - type: article
     title: "Formal Security Invariants, Spectral Security Gap (delta > 0), Bounded Dynamic Fee Envelopes, and Non-Custodial Liveness Guarantees for Institutional Uniswap v4 Hooks"
     authors:
       - name: "LiquidityShield Labs Quantitative Research"
     year: 2026
-    url: "https://github.com/LiquidityShield-Labs/liquidityshield-v4-hook/blob/main/research/paper3_formal_hook_security_and_invariants.md"
+    doi: "10.5281/zenodo.24729226"
+    url: "https://liquidityshield.io/research/paper-3"
+  - type: article
+    title: "Causal Rupture Geometry, Homotopy Coherence Obstructions, and Quantized Information Flux on Multi-Scale Discrete Spaces"
+    authors:
+      - name: "Quantitative Mathematics & Market Microstructure Research Group"
+    year: 2026
+    doi: "10.5281/zenodo.24789599"
+    url: "https://liquidityshield.io/research/paper-4"
+  - type: article
+    title: "Wealth Ergodicity Bounds and Entropic Volatility Drag: An Impossibility Theorem for Promised Cumulative Returns in Algorithmic Asset Management"
+    authors:
+      - name: "Quantitative Mathematics & Market Microstructure Research Group"
+    year: 2026
+    doi: "10.5281/zenodo.24790595"
+    url: "https://liquidityshield.io/research/paper-5"

@@ -121,7 +121,7 @@ and the quadratic variation rate governing discrete holding drag decomposes addi
 By Definition~1.1 with $c = 0$, telescoping the product over $k = 1,\dots,M$ yields $\ln(W_{\tau,0}(T)/W_0) = \sum_{k=1}^M r_k(\tau) = \ln(S_T / S_0)$. Taking the expectation inside the logarithm on the ensemble side gives $\mathrm{EnsAvg}(S) = \frac{1}{T}\ln\mathbb{E}[e^{\ln(S_T/S_0)}]$, whereas the realized operator evaluates $\mathrm{LogComp}(S, \tau) = \frac{1}{T}\ln(S_T/S_0)$. By Lemma~2.2, as $T \to \infty$, $\frac{1}{T}\ln(S_T/S_0) \to \mu - \frac{1}{2}\sigma_{\mathrm{diff}}^2 - \int_{\mathbb{R}}(e^z - 1 - z)\nu(dz)$ $\mathbb{P}$-a.s., whereas $\mathrm{EnsAvg}(S) = \mu$. Because the continuous and pure-jump martingales $W_t$ and $\tilde{N}$ are orthogonal, $\langle \ln S \rangle_t = \sigma_{\mathrm{diff}}^2 t + t\int_{\mathbb{R}} z^2\,\nu(dz) = (\sigma_{\mathrm{diff}}^2 + \sigma_{\mathrm{jump}}^2)t$, establishing additive quadratic variation and strict non-commutativity.
 \end{proof}
 
-Empirical measurement at $256$-bit precision over the $237{,}287$-sample continuous $7$-day stream ($237{,}286$ returns, total duration $\in [694617.7629999998,\; 694617.7630000002]\,\mathrm{s}$) confirms both strict positive ergodicity deficit and strict **jump-variance dominance** over Gaussian diffusion:
+Empirical measurement at $256$-bit precision over the $237{,}287$-sample continuous $7$-day stream ($237{,}286$ returns, total duration $\in [694617.7629999998,\; 694617.7630000002]\,\mathrm{s}$) confirms both strict positive ergodicity deficit and strict \textbf{jump-variance dominance} over Gaussian diffusion:
 \begin{align}
 g_{\mathrm{time}} &\in [-6.957366939368918\times 10^{-8},\; -6.957366939368914\times 10^{-8}], \\
 g_{\mathrm{ens}} &\in [-5.079126733162426\times 10^{-8},\; -5.079126733162424\times 10^{-8}], \\
@@ -194,16 +194,16 @@ Table~1 presents the certified $256$-bit multi-horizon drag intervals evaluated 
 \toprule
 \textbf{Horizon $\tau$} & \textbf{24/7 Continuous Drag $\Phi_1(\tau, c)$ $[lo, hi]$} & \textbf{TradFi Session Drag $\Phi_{13/48}(\tau, c)$ $[lo, hi]$} & \textbf{Impossibility Margin $\mathcal{M}(\tau, c)$ $[lo, hi]$} \\
 \midrule
-`1s` ($1$) & \makecell{$[0.001903323510212517,$ \\ $0.0019033235102125176]$} & \makecell{$[0.0019033407842550902,$ \\ $0.0019033407842550909]$} & \makecell{$[0.001903342292614579,$ \\ $0.0019033422926145796]$} \\
-`12s` ($12$) & \makecell{$[0.00015868675072043244,$ \\ $0.00015868675072043252]$} & \makecell{$[0.00015889403923131056,$ \\ $0.00015889403923131064]$} & \makecell{$[0.0001587055331224945,$ \\ $0.0001587055331224946]$} \\
-`1m` ($60$) & \makecell{$[0.00003210691594633777,$ \\ $0.00003210691594633779]$} & \makecell{$[0.00003314335850072841,$ \\ $0.00003314335850072843]$} & \makecell{$[0.00003212569834839984,$ \\ $0.00003212569834839986]$} \\
-`1h` ($3600$) & \makecell{$[0.00002362656183352212,$ \\ $0.00002362656183352213]$} & \makecell{$[0.0000858131150969602,$ \\ $0.00008581311509696024]$} & \makecell{$[0.000023645344235584182,$ \\ $0.000023645344235584192]$} \\
-`1d` ($86400$) & \makecell{$[0.0005543707325099677,$ \\ $0.000554370732509968]$} & \makecell{$[0.0020468480108324816,$ \\ $0.002046848010832483]$} & \makecell{$[0.0005543895149120299,$ \\ $0.0005543895149120302]$} \\
-`7d` ($604800$) & \makecell{$[0.0038804440706575413,$ \\ $0.0038804440706575426]$} & \makecell{$[0.01432778501891514,$ \\ $0.014327785018915145]$} & \makecell{$[0.0038804628530596033,$ \\ $0.0038804628530596046]$} \\
-`30d` ($2592000$) & \makecell{$[0.016630461835612446,$ \\ $0.016630461835612457]$} & \makecell{$[0.06140478018528787,$ \\ $0.06140478018528789]$} & \makecell{$[0.016630480618014507,$ \\ $0.016630480618014518]$} \\
+\texttt{1s} ($1$) & \makecell{$[0.001903323510212517,$ \\ $0.0019033235102125176]$} & \makecell{$[0.0019033407842550902,$ \\ $0.0019033407842550909]$} & \makecell{$[0.001903342292614579,$ \\ $0.0019033422926145796]$} \\
+\texttt{12s} ($12$) & \makecell{$[0.00015868675072043244,$ \\ $0.00015868675072043252]$} & \makecell{$[0.00015889403923131056,$ \\ $0.00015889403923131064]$} & \makecell{$[0.0001587055331224945,$ \\ $0.0001587055331224946]$} \\
+\texttt{1m} ($60$) & \makecell{$[0.00003210691594633777,$ \\ $0.00003210691594633779]$} & \makecell{$[0.00003314335850072841,$ \\ $0.00003314335850072843]$} & \makecell{$[0.00003212569834839984,$ \\ $0.00003212569834839986]$} \\
+\texttt{1h} ($3600$) & \makecell{$[0.00002362656183352212,$ \\ $0.00002362656183352213]$} & \makecell{$[0.0000858131150969602,$ \\ $0.00008581311509696024]$} & \makecell{$[0.000023645344235584182,$ \\ $0.000023645344235584192]$} \\
+\texttt{1d} ($86400$) & \makecell{$[0.0005543707325099677,$ \\ $0.000554370732509968]$} & \makecell{$[0.0020468480108324816,$ \\ $0.002046848010832483]$} & \makecell{$[0.0005543895149120299,$ \\ $0.0005543895149120302]$} \\
+\texttt{7d} ($604800$) & \makecell{$[0.0038804440706575413,$ \\ $0.0038804440706575426]$} & \makecell{$[0.01432778501891514,$ \\ $0.014327785018915145]$} & \makecell{$[0.0038804628530596033,$ \\ $0.0038804628530596046]$} \\
+\texttt{30d} ($2592000$) & \makecell{$[0.016630461835612446,$ \\ $0.016630461835612457]$} & \makecell{$[0.06140478018528787,$ \\ $0.06140478018528789]$} & \makecell{$[0.016630480618014507,$ \\ $0.016630480618014518]$} \\
 \bottomrule
 \end{tabularx}
-\caption{Certified $256$-bit multi-horizon discrete rebalancing drag across $1\text{ s}$--$30\text{ d}$ (`paper4_5_full_7m.json`). At $30\text{ d}$, $24/7$ drag reaches $1.663\%$ whereas discrete-session TradFi drag reaches $6.140\%$.}
+\caption{Certified $256$-bit multi-horizon discrete rebalancing drag across $1\text{ s}$--$30\text{ d}$ (\texttt{enclosures\_paper5.json}). At $30\text{ d}$, $24/7$ drag reaches $1.663\%$ whereas discrete-session TradFi drag reaches $6.140\%$.}
 \end{table}
 
 \begin{table}[htbp]
@@ -222,7 +222,7 @@ Post-Impact Fee Capture (USD) $[lo, hi]$ & $[24372371.486769807,\; 24372371.5164
 Critical Depletion Index $\nu_c$ $[lo, hi]$ & $[673.7199226581185,\; 673.7199229481622]$ & $[1.890711475728696,\; 1.8907114757306345]$ \\
 \bottomrule
 \end{tabularx}
-\caption{Multi-stratum benchmark enclosures (`paper4_5_benchmarks.json`).}
+\caption{Multi-stratum benchmark enclosures (\texttt{enclosures\_paper5.json}).}
 \end{table}
 
 \section{Structural Implications and Survival Condition}
