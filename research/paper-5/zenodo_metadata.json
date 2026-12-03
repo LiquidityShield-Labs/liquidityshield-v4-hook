@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "title": "Wealth Ergodicity Bounds and Entropic Volatility Drag: An Impossibility Theorem for Promised Cumulative Returns in Algorithmic Asset Management",
+    "upload_type": "publication",
+    "publication_type": "workingpaper",
+    "publication_date": "2026-12-03",
+    "description": "A stochastic control and ergodicity-economics monograph unifying periodic rebalancing across traditional discrete-session portfolios and continuous 24/7 digital liquidity managers via an Ito-Levy jump-diffusion operator, proving Non-Commutativity of Discrete Rebalancing and Volatility Drag and the Algorithmic Return Promise Impossibility Theorem, certified at 256-bit precision with outward-rounded IEEE 754 (2^-53 ULP) intervals across 7,281,940 events.",
+    "creators": [
+      {
+        "name": "Quantitative Mathematics & Market Microstructure Research Group"
+      }
+    ],
+    "keywords": [
+      "Ergodicity Economics",
+      "Ito-Levy Jump-Diffusion",
+      "Volatility Drag",
+      "Algorithmic Asset Management",
+      "Impossibility Theorem",
+      "Discrete Rebalancing",
+      "Jump-Variance Dominance",
+      "Interval Arithmetic"
+    ],
+    "license": "CC-BY-4.0",
+    "access_right": "open",
+    "language": "eng",
+    "version": "1.0.0",
+    "notes": "Certified empirical enclosures computed at 256-bit precision with directed outward-rounded IEEE 754 (2^-53 ULP) bounds across 237,287 continuous 7-day stream samples, 6,495,498 Layer-1 transitions, and 549,155 Layer-2 transitions (7,281,940 total certified events)."
+  }
+}

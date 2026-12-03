@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0.0",
+  "monograph": "Paper IV",
+  "title": "Causal Rupture Geometry, Homotopy Coherence Obstructions, and Quantized Information Flux on Multi-Scale Discrete Spaces",
+  "precision_bits": 256,
+  "rounding_mode": "directed_outward_2^-53_ulp",
+  "total_certified_events": 7281940,
+  "continuous_stream_7d": {
+    "sample_count": 237287,
+    "transition_count": 237286,
+    "max_lag_ms": 29986871,
+    "mean_lag_ms": {
+      "lo": 2927.3440615965537,
+      "hi": 2927.344061596555
+    },
+    "mean_block_cadence": {
+      "lo": 9.81469618940856,
+      "hi": 9.814696189408565
+    },
+    "rupture_operator_mean_per_sec": {
+      "lo": 0.02342766545930377,
+      "hi": 0.02342766545930378
+    },
+    "rupture_operator_max_per_sec": {
+      "lo": 19.821108383103084,
+      "hi": 19.821108383103095
+    },
+    "omega_h_mean": {
+      "lo": 0.00019616052908634694,
+      "hi": 0.00019616052908634702
+    },
+    "omega_h_max": {
+      "lo": 0.07451645945287448,
+      "hi": 0.07451645945287452
+    },
+    "theta_closure_mean": {
+      "lo": 0.00035981549258098174,
+      "hi": 0.0003598154925809819
+    },
+    "theta_closure_max": {
+      "lo": 0.07485755263162361,
+      "hi": 0.07485755263162365
+    },
+    "kappa_info_mean_nats_per_sec": {
+      "lo": 0.0002487511938095123,
+      "hi": 0.00024875119380951246
+    },
+    "kappa_info_rupture_fraction": {
+      "lo": 0.5620264153805954,
+      "hi": 0.5620264153805957
+    },
+    "dominant_regime": "HomotopyRupture"
+  },
+  "discrete_strata_benchmarks": [
+    {
+      "stratum_id": "STRATUM-L1-SLOW-CADENCE-HORIZON",
+      "chain_id": 1,
+      "verified_swaps": 6495498,
+      "block_span": 1082744,
+      "toxic_rupture_fraction": {
+        "lo": 0.5495210682845255,
+        "hi": 0.5495210682845258
+      },
+      "manifold_collapse_fraction": {
+        "lo": 0.4246850664875887,
+        "hi": 0.42468506648758886
+      },
+      "mean_basis_nats_approx": {
+        "lo": 2.8613552272637337,
+        "hi": 2.8613552305364314
+      },
+      "max_basis_nats_approx": {
+        "lo": 33.406688319441294,
+        "hi": 33.406688319441336
+      },
+      "spectral_security_gap": {
+        "lo": 8.881784197001251e-16,
+        "hi": 8.881784197001252e-16
+      }
+    },
+    {
+      "stratum_id": "STRATUM-L2-FAST-CADENCE-STRESS",
+      "chain_id": 42161,
+      "verified_swaps": 549155,
+      "block_span": 2328890,
+      "toxic_rupture_fraction": {
+        "lo": 0.5617739982336497,
+        "hi": 0.56177399823365
+      },
+      "manifold_collapse_fraction": {
+        "lo": 0.011667015687738432,
+        "hi": 0.011667015687738437
+      },
+      "mean_basis_nats_approx": {
+        "lo": 0.000621841843146453,
+        "hi": 0.0006218418432080393
+      },
+      "max_basis_nats_approx": {
+        "lo": 0.049999999999999975,
+        "hi": 0.050000000000000024
+      },
+      "spectral_security_gap": {
+        "lo": 24.999999999999996,
+        "hi": 25.000000000000004
+      }
+    }
+  ]
+}

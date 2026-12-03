@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "title": "Causal Rupture Geometry, Homotopy Coherence Obstructions, and Quantized Information Flux on Multi-Scale Discrete Spaces",
+    "upload_type": "publication",
+    "publication_type": "workingpaper",
+    "publication_date": "2026-12-03",
+    "description": "An algebraic-topological monograph formalizing causally-stratified discrete settlement stacks, the unbounded causal rupture operator, Cech 1-cocycle homotopy coherence obstructions (Omega_H), the Self-Closure Impossibility Theorem (Theta_closure), and quantized information flux phase transitions (kappa_info), verified at 256-bit precision with outward-rounded IEEE 754 (2^-53 ULP) intervals across 7,281,940 certified state transitions.",
+    "creators": [
+      {
+        "name": "Quantitative Mathematics & Market Microstructure Research Group"
+      }
+    ],
+    "keywords": [
+      "Algebraic Topology",
+      "Cech Cohomology",
+      "Causal Posets",
+      "Discrete Settlement Geometry",
+      "Homotopy Coherence",
+      "Self-Closure Impossibility",
+      "Quantized Information Flux",
+      "Interval Arithmetic"
+    ],
+    "license": "CC-BY-4.0",
+    "access_right": "open",
+    "language": "eng",
+    "version": "1.0.0",
+    "notes": "Certified empirical enclosures computed at 256-bit precision with directed outward-rounded IEEE 754 (2^-53 ULP) bounds across 6,495,498 Layer-1 events, 549,155 Layer-2 events, and 237,287 continuous 7-day stream transitions (7,281,940 total certified events)."
+  }
+}

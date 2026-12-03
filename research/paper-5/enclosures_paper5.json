@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "monograph": "Paper V",
+  "title": "Wealth Ergodicity Bounds and Entropic Volatility Drag: An Impossibility Theorem for Promised Cumulative Returns in Algorithmic Asset Management",
+  "precision_bits": 256,
+  "rounding_mode": "directed_outward_2^-53_ulp",
+  "total_certified_events": 7281940,
+  "tradfi_session_duty_cycle_exact": "13/48",
+  "continuous_stream_7d": {
+    "sample_count": 237287,
+    "return_count": 237286,
+    "total_duration_sec": {
+      "lo": 694617.7629999998,
+      "hi": 694617.7630000002
+    },
+    "time_average_growth_per_step": {
+      "lo": -6.957366939368918e-8,
+      "hi": -6.957366939368914e-8
+    },
+    "ensemble_average_growth_per_step": {
+      "lo": -5.079126733162426e-8,
+      "hi": -5.079126733162424e-8
+    },
+    "ergodicity_deficit_per_step": {
+      "lo": 1.8782402062064898e-8,
+      "hi": 1.8782402062064908e-8
+    },
+    "total_quadratic_variation_per_sec": {
+      "lo": 1.2832145911503097e-8,
+      "hi": 1.2832145911503102e-8
+    },
+    "diffusive_variance_per_sec": {
+      "lo": 5.191810303854692e-9,
+      "hi": 5.191810303854694e-9
+    },
+    "jump_variance_per_sec": {
+      "lo": 7.640335607648403e-9,
+      "hi": 7.640335607648408e-9
+    },
+    "jump_event_count": 7169,
+    "mean_friction_cost_ratio": {
+      "lo": 0.0019033170941395612,
+      "hi": 0.0019033170941395619
+    },
+    "horizon_drags": [
+      {
+        "horizon_sec": 1,
+        "horizon_label": "1s",
+        "continuous_24_7_drag_phi": {
+          "lo": 0.001903323510212517,
+          "hi": 0.0019033235102125176
+        },
+        "discrete_tradfi_session_drag_phi": {
+          "lo": 0.0019033407842550902,
+          "hi": 0.0019033407842550909
+        },
+        "impossibility_margin": {
+          "lo": 0.001903342292614579,
+          "hi": 0.0019033422926145796
+        }
+      },
+      {
+        "horizon_sec": 12,
+        "horizon_label": "12s",
+        "continuous_24_7_drag_phi": {
+          "lo": 0.00015868675072043244,
+          "hi": 0.00015868675072043252
+        },
+        "discrete_tradfi_session_drag_phi": {
+          "lo": 0.00015889403923131056,
+          "hi": 0.00015889403923131064
+        },
+        "impossibility_margin": {
+          "lo": 0.0001587055331224945,
+          "hi": 0.0001587055331224946
+        }
+      },
+      {
+        "horizon_sec": 60,
+        "horizon_label": "1m",
+        "continuous_24_7_drag_phi": {
+          "lo": 0.00003210691594633777,
+          "hi": 0.00003210691594633779
+        },
+        "discrete_tradfi_session_drag_phi": {
+          "lo": 0.00003314335850072841,
+          "hi": 0.00003314335850072843
+        },
+        "impossibility_margin": {
+          "lo": 0.00003212569834839984,
+          "hi": 0.00003212569834839986
+        }
+      },
+      {
+        "horizon_sec": 3600,
+        "horizon_label": "1h",
+        "continuous_24_7_drag_phi": {
+          "lo": 0.00002362656183352212,
+          "hi": 0.00002362656183352213
+        },
+        "discrete_tradfi_session_drag_phi": {
+          "lo": 0.0000858131150969602,
+          "hi": 0.00008581311509696024
+        },
+        "impossibility_margin": {
+          "lo": 0.000023645344235584182,
+          "hi": 0.000023645344235584192
+        }
+      },
+      {
+        "horizon_sec": 86400,
+        "horizon_label": "1d",
+        "continuous_24_7_drag_phi": {
+          "lo": 0.0005543707325099677,
+          "hi": 0.000554370732509968
+        },
+        "discrete_tradfi_session_drag_phi": {
+          "lo": 0.0020468480108324816,
+          "hi": 0.002046848010832483
+        },
+        "impossibility_margin": {
+          "lo": 0.0005543895149120299,
+          "hi": 0.0005543895149120302
+        }
+      },
+      {
+        "horizon_sec": 604800,
+        "horizon_label": "7d",
+        "continuous_24_7_drag_phi": {
+          "lo": 0.0038804440706575413,
+          "hi": 0.0038804440706575426
+        },
+        "discrete_tradfi_session_drag_phi": {
+          "lo": 0.01432778501891514,
+          "hi": 0.014327785018915145
+        },
+        "impossibility_margin": {
+          "lo": 0.0038804628530596033,
+          "hi": 0.0038804628530596046
+        }
+      },
+      {
+        "horizon_sec": 2592000,
+        "horizon_label": "30d",
+        "continuous_24_7_drag_phi": {
+          "lo": 0.016630461835612446,
+          "hi": 0.016630461835612457
+        },
+        "discrete_tradfi_session_drag_phi": {
+          "lo": 0.06140478018528787,
+          "hi": 0.06140478018528789
+        },
+        "impossibility_margin": {
+          "lo": 0.016630480618014507,
+          "hi": 0.016630480618014518
+        }
+      }
+    ]
+  },
+  "discrete_strata_benchmarks": [
+    {
+      "stratum_id": "STRATUM-L1-SLOW-CADENCE-HORIZON",
+      "chain_id": 1,
+      "verified_swaps": 6495498,
+      "duration_seconds": 13046388.0,
+      "fee_ceiling_ratio": {
+        "lo": 0.009999999999999997,
+        "hi": 0.010000000000000004
+      },
+      "post_impact_fee_capture_usd": {
+        "lo": 24372371.486769807,
+        "hi": 24372371.5164266
+      },
+      "critical_boundary_depletion_nu_c": {
+        "lo": 673.7199226581185,
+        "hi": 673.7199229481622
+      }
+    },
+    {
+      "stratum_id": "STRATUM-L2-FAST-CADENCE-STRESS",
+      "chain_id": 42161,
+      "verified_swaps": 549155,
+      "duration_seconds": 669456.0,
+      "fee_ceiling_ratio": {
+        "lo": 0.0029999999999999988,
+        "hi": 0.0030000000000000014
+      },
+      "post_impact_fee_capture_usd": {
+        "lo": 186190.8817890947,
+        "hi": 186190.88181092017
+      },
+      "critical_boundary_depletion_nu_c": {
+        "lo": 1.890711475728696,
+        "hi": 1.8907114757306345
+      }
+    }
+  ]
+}

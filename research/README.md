@@ -22,3 +22,24 @@ This directory serves as the publication hub for **LiquidityShield Labs'** quant
 | **01** | [Sub-Block Execution Latency, Continuous-Time CEX-DEX Divergence, and Banach Contraction (k < 1) via Atomic `beforeSwap` Attestations](paper1_execution_latency_and_contraction.md) | Block-time latency asymmetry, adjoint MEV bounds & `k < 1` contraction | `Published (Verified)` |
 | **02** | [Non-Linear Continuum Mechanics of Concentrated Liquidity, Tick-Edge Manifold Collapse (ν_c, α), and Onsager Anomalous Dissipation Regularization (β_c)](paper2_boundary_depletion_and_onsager_dissipation.md) | Tick-edge depletion (`ν_c`, `α`), Onsager LVR dissipation & `β_c` regularization | `Published (Verified)` |
 | **03** | [Formal Security Invariants, Spectral Security Gap (δ > 0), Bounded Dynamic Fee Envelopes, and Non-Custodial Liveness Guarantees for Institutional Uniswap v4 Hooks](paper3_formal_hook_security_and_invariants.md) | Zero-custody invariants (`INV-01`..`INV-05`), spectral gap `δ > 0` & Foundry proofs | `Published (Verified)` |
+| **04** | [Causal Rupture Geometry, Homotopy Coherence Obstructions, and Quantized Information Flux on Multi-Scale Discrete Spaces](paper-4/paper4.md) | Čech holonomy (`Ω_H`), Self-Closure Impossibility (`Θ_closure`) & `κ_info` phase transition | `Published (256-Bit Verified)` |
+| **05** | [Wealth Ergodicity Bounds and Entropic Volatility Drag: An Impossibility Theorem for Promised Cumulative Returns in Algorithmic Asset Management](paper-5/paper5.md) | Pathwise ergodicity deficit (`D_erg`), jump-variance dominance & discrete rebalancing drag `Φ(τ, c)` | `Published (256-Bit Verified)` |
+
+---
+
+## Independent Verification & Reproducibility (`Papers I–V`)
+
+Every monograph in this series is paired with zero-dependency Python 3 verification scripts and SHA-256 integrity manifests so external referees can independently verify every theorem bound and `[lo, hi]` enclosure:
+
+```bash
+# Papers I–III (7,044,653 L1+L2 swaps & SHA-256 manifest)
+python benchmarks/verify/verify_enclosures.py
+
+# Paper IV (7,281,940 events: Čech holonomy, Self-Closure Impossibility & κ_info phase)
+python research/paper-4/verify/verify_paper4.py
+
+# Paper V (7,281,940 events: D_erg, jump-variance dominance & 1s–30d rebalancing drag)
+python research/paper-5/verify/verify_paper5.py
+```
+
+See [Paper IV Reproducibility Guide](paper-4/REPRODUCIBILITY.md) and [Paper V Reproducibility Guide](paper-5/REPRODUCIBILITY.md) for standalone SHA-256 checksum instructions (`sha256sum -c`).
