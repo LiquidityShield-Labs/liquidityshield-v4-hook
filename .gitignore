@@ -19,6 +19,14 @@ scripts/private-server-bridge/
 testnet-bridge-bundle.tar.gz
 .env.testnet
 
+# Non-public drafts, outreach templates & helper scripts (local-only)
+grants_submissions/
+docs/publication_outreach/
+*_audit.py
+upgrade_*.py
+tmp_*/
+.wrangler/
+
 # Standalone website repo & local research working artifacts
 liquidityshield-website/
 tmp_research_workspace/
