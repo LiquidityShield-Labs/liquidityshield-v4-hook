@@ -1,5 +1,9 @@
 {
   "metadata": {
+    "doi": "10.5281/zenodo.24790595",
+    "doi_url": "https://doi.org/10.5281/zenodo.24790595",
+    "concept_doi": "10.5281/zenodo.24790594",
+    "record_url": "https://zenodo.org/records/24790595",
     "title": "Wealth Ergodicity Bounds and Entropic Volatility Drag: An Impossibility Theorem for Promised Cumulative Returns in Algorithmic Asset Management",
     "upload_type": "publication",
     "publication_type": "workingpaper",
