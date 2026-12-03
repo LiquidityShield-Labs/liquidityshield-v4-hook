@@ -2,7 +2,7 @@
 
 > **Causal Rupture Geometry, Homotopy Coherence Obstructions, and Quantized Information Flux on Multi-Scale Discrete Spaces**
 
-This directory provides a self-contained, zero-dependency verification suite enabling any independent referee to validate all theorem invariants, IEEE 754 (`$2^{-53}$ ULP`) directed outward-rounded interval bounds, and SHA-256 cryptographic digests for **Paper IV** across **7,281,940 certified events** (`6,495,498` Layer-1 swaps + `549,155` Layer-2 swaps + `237,287` continuous 7-day cross-stratum stream observations).
+This directory provides a self-contained, zero-dependency verification suite enabling any independent referee to validate all theorem invariants, IEEE 754 ($`2^{-53}`$ ULP) directed outward-rounded interval bounds, and SHA-256 cryptographic digests for **Paper IV** across **7,281,940 certified events** (`6,495,498` Layer-1 swaps + `549,155` Layer-2 swaps + `237,287` continuous 7-day cross-stratum stream observations).
 
 ---
 

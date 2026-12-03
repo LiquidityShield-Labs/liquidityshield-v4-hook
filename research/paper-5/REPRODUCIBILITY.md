@@ -2,7 +2,7 @@
 
 > **Wealth Ergodicity Bounds and Entropic Volatility Drag: An Impossibility Theorem for Promised Cumulative Returns in Algorithmic Asset Management**
 
-This directory provides a self-contained, zero-dependency verification suite enabling any independent referee to validate all theorem invariants, 80-digit `Decimal` / 256-bit multi-horizon drag tables, IEEE 754 (`$2^{-53}$ ULP`) outward-rounded enclosures, and SHA-256 cryptographic digests for **Paper V** across **7,281,940 certified events**.
+This directory provides a self-contained, zero-dependency verification suite enabling any independent referee to validate all theorem invariants, 80-digit `Decimal` / 256-bit multi-horizon drag tables, IEEE 754 ($`2^{-53}`$ ULP) outward-rounded enclosures, and SHA-256 cryptographic digests for **Paper V** across **7,281,940 certified events**.
 
 ---
 
