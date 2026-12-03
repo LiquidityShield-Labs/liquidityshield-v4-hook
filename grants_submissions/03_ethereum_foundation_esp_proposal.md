@@ -23,7 +23,7 @@ Our research group has completed and published two foundational mathematical mon
 - **Self-Closure Impossibility Theorem ($\Theta_{\text{closure}} > 0$):** Proves in the formal Gödel/Arrow/FLP tradition that no deterministic settlement automaton confined to its host block clock can achieve zero entropic leakage above the causal Nyquist bound (`56.20%` `HomotopyRupture` phase dominance).
 
 ### B. Paper V: Non-Ergodic Wealth Bounds & 256-Bit Interval Proofs
-- **Jump-Variance Dominance:** Certifies at 256-bit precision (`num-rational` + `astro-float` + `2^-53` ULP outward-rounded IEEE 754 intervals) that jump variance (`[7.640335607648403e-9, 7.640335607648408e-9] /s` across `7,169` jumps) exceeds diffusive variance (`[5.191810303854692e-9, 5.191810303854694e-9] /s`), accounting for `59.54%` of total quadratic variation.
+- **Jump-Variance Dominance:** Certifies at 256-bit precision (`num-rational` + `astro-float` + $2^{-53}$ ULP outward-rounded IEEE 754 intervals) that jump variance (`[7.640335607648403e-9, 7.640335607648408e-9] /s` across `7,169` jumps) exceeds diffusive variance (`[5.191810303854692e-9, 5.191810303854694e-9] /s`), accounting for `59.54%` of total quadratic variation.
 - **Impossibility of Promised Cumulative Returns:** Quantifies discrete rebalancing latency drag $\Phi_\eta(\tau, c)$ across `1s`–`30d` horizons, demonstrating `1.663%` 30-day drag in 24/7 digital venues vs. `6.140%` in discrete-session traditional venues.
 
 ---

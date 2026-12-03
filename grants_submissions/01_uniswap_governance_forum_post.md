@@ -20,7 +20,7 @@ We are pleased to share with the Uniswap governance and research community the c
 ## Key Empirical & Theoretical Milestones (`Papers I–V`)
 
 1. **Paper I — Sub-Block Execution Latency & Banach Contraction ($k < 1$)** ([DOI `10.5281/zenodo.24729226`](https://doi.org/10.5281/zenodo.24729226) · [Interactive](https://liquidityshield.io/research/paper-1))
-   - Proves why Proposer-Builder Separation (PBS) subordinates post-facto keeper rebalances behind top-of-block arbitrageurs, and demonstrates `99.638%` mean toxic basis attenuation on Arbitrum One L2 (`k_L2 ∈ [0.003616337056431174, 0.003616337056813516] < 1`).
+   - Proves why Proposer-Builder Separation (PBS) subordinates post-facto keeper rebalances behind top-of-block arbitrageurs, and demonstrates `99.638%` mean toxic basis attenuation on Arbitrum One L2 ($k_{\mathrm{L2}} \in [0.003616337056431174, 0.003616337056813516] < 1$).
 2. **Paper II — Boundary Depletion & Onsager Dissipation ($\nu_c, \alpha, \beta_c$)** ([DOI `10.5281/zenodo.24729226`](https://doi.org/10.5281/zenodo.24729226) · [Interactive](https://liquidityshield.io/research/paper-2))
    - Establishes Rankine–Hugoniot shock formation at tick walls and compresses the collapse exponent $\alpha$ by `81.96%` (`0.9927 → 0.1791`) while capturing `$24,372,371.50` in L1 post-impact fees and `$186,190.88` on L2.
 3. **Paper III — Formal Hook Security & `V4FeeAdapter` / Hook Ruleset Alignment** ([DOI `10.5281/zenodo.24729226`](https://doi.org/10.5281/zenodo.24729226) · [Interactive](https://liquidityshield.io/research/paper-3))
@@ -35,7 +35,7 @@ We are pleased to share with the Uniswap governance and research community the c
 
 ## Independent Verification
 
-Any community member can reproduce all SHA-256 digests and IEEE 754 `2^-53` ULP intervals locally with Python 3 standard library only:
+Any community member can reproduce all SHA-256 digests and IEEE 754 $2^{-53}$ ULP intervals locally with Python 3 standard library only:
 
 ```bash
 python benchmarks/verify/verify_enclosures.py

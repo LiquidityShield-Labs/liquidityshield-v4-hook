@@ -15,9 +15,9 @@ LiquidityShield separates off-chain microstructure inference from on-chain crypt
 
 ## Quantitative Research Series (`Papers I–V`)
 
-LiquidityShield Labs publishes a five-part research series certified via 256-bit arithmetic and IEEE 754 `2^-53` ULP directed outward-rounding interval bounds across `7,281,940` empirical events:[^1]
+LiquidityShield Labs publishes a five-part research series certified via 256-bit arithmetic and IEEE 754 $2^{-53}$ ULP directed outward-rounding interval bounds across `7,281,940` empirical events:[^1]
 
-- **Paper I (Banach Contraction, $k < 1$):** Proves that Proposer-Builder Separation subordinates post-facto keeper rebalances behind arbitrageurs, while atomic `beforeSwap` attestations contract Arbitrum One L2 toxic basis by `99.638%` (`k_L2 ∈ [0.003616337056431174, 0.003616337056813516]`).[^3]
+- **Paper I (Banach Contraction, $k < 1$):** Proves that Proposer-Builder Separation subordinates post-facto keeper rebalances behind arbitrageurs, while atomic `beforeSwap` attestations contract Arbitrum One L2 toxic basis by `99.638%` ($k_{\mathrm{L2}} \in [0.003616337056431174, 0.003616337056813516]$).[^3]
 - **Paper II (Boundary Depletion & Onsager Dissipation):** Models concentrated tick-edge shockwaves and demonstrates an `81.96%` compression in the collapse exponent $\alpha$ (`0.9927 → 0.1791`) across `7,044,653` L1/L2 swaps.[^3]
 - **Paper III (Formal Hook Security & Spectral Gap):** Verifies `INV-01`..`INV-05` across `348 / 348` Foundry suites (`32,768` stateful invariant calls, `0` reverts) and Slither `v0.11.6` (`0 High / 0 Medium`).[^3]
 - **Paper IV (Causal Rupture Geometry & Self-Closure Impossibility):** Formalizes Čech $1$-cocycle holonomy ($\Omega_H$) and proves the Self-Closure Impossibility Theorem ($\Theta_{\text{closure}} > 0$), certifying `56.20%` dominance of the `HomotopyRupture` phase.[^4]

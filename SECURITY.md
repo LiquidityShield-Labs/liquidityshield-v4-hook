@@ -40,7 +40,7 @@
 
 Security researchers who identify a potential vulnerability in `LiquidityShieldV4Hook`, `AdaptiveFeeHookVerifier`, or our verification tooling are asked to report it confidentially to:
 
-- **Email**: `contact@liquidityshield.io`
+- **Email**: `research@liquidityshield.io`
 - **Website**: [https://liquidityshield.io](https://liquidityshield.io)
 
 Please include a clear technical description, affected contract/function, reproduction steps (Foundry PoC preferred), and impact assessment. Do not publicly disclose vulnerabilities or test against Mainnet state prior to coordinated remediation.

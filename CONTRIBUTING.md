@@ -25,4 +25,4 @@ forge snapshot --check
 ## Reporting Issues & Security Disclosures
 
 - For non-security bugs, documentation improvements, or additional Foundry invariant tests, open a GitHub issue or pull request.
-- For security vulnerabilities, follow [`SECURITY.md`](SECURITY.md) and contact `contact@liquidityshield.io` privately.
+- For security vulnerabilities, follow [`SECURITY.md`](SECURITY.md) and contact `research@liquidityshield.io` privately.

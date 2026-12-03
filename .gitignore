@@ -16,6 +16,15 @@ contracts/.env.*
 
 # Private 72-hour server bridge (never commit)
 scripts/private-server-bridge/
+testnet-bridge-bundle.tar.gz
+.env.testnet
+
+# Standalone website repo & local research working artifacts
+liquidityshield-website/
+tmp_research_workspace/
+telemetry-plugins/target/
+paper4_5_benchmarks.json
+paper4_5_full_7m.json
 
 # OS & editor files
 .DS_Store

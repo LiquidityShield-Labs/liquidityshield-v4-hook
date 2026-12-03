@@ -13,7 +13,7 @@
 
 ## Mathematical Abstract
 
-Discrete-time Automated Market Makers (AMMs) experience structural Loss-Versus-Rebalancing (LVR) and toxic adverse selection whenever continuous-time off-chain price discovery outpaces block-interval on-chain settlement. We formalize this execution-layer latency asymmetry on a filtered jump-diffusion probability space and prove that asynchronous off-chain vault rebalancing architectures (`Arrakis`, `Gamma`, `Bunni`) are structurally subordinate to atomic top-of-block arbitrage extraction under Proposer-Builder Separation (PBS). We then formulate an atomic pre-swap dynamic fee operator $\mathcal{T}$ enforced inside the `beforeSwap` hook frame via short-lived EIP-712 / EIP-2 `secp256k1` attestations issued by an isolated black-box execution oracle (`16.51 µs` P50 / `39.02 µs` P99 signing latency). Using adjoint variation over worst-case orderflow perturbations, we prove a strict $L^1$ Banach contraction theorem ($k < 1$) on active toxic support and verify the bound via **Computer-Assisted Mathematical Proofs** in IEEE 754 directed outward-rounding interval arithmetic ($2^{-53}$ ULP precision) with `0` dynamic memory allocations (`0 ZeroAllocGuard violations`). Across `7,044,653` verified real-world state transitions—comprising `6,495,498` Ethereum Mainnet L1 swaps (`blocks 24,136,053–25,218,797`, Jan 1 – May 31, 2026) and `549,155` Arbitrum One L2 swaps (`blocks 526,265,264–528,594,154`, exact `185.96 hours`)—the contraction factor satisfies `k_L1 ∈ [0.9998889955569699, 0.999888996761089] < 1` under uncalibrated multi-pool L1 transitions capped at `100 bps` and `k_L2 ∈ [0.003616337056431174, 0.003616337056813516] < 1` (`99.638%` mean toxic basis attenuation) under calibrated single-pool CEX-DEX gating.
+Discrete-time Automated Market Makers (AMMs) experience structural Loss-Versus-Rebalancing (LVR) and toxic adverse selection whenever continuous-time off-chain price discovery outpaces block-interval on-chain settlement. We formalize this execution-layer latency asymmetry on a filtered jump-diffusion probability space and prove that asynchronous off-chain vault rebalancing architectures (`Arrakis`, `Gamma`, `Bunni`) are structurally subordinate to atomic top-of-block arbitrage extraction under Proposer-Builder Separation (PBS). We then formulate an atomic pre-swap dynamic fee operator $\mathcal{T}$ enforced inside the `beforeSwap` hook frame via short-lived EIP-712 / EIP-2 `secp256k1` attestations issued by an isolated black-box execution oracle (`16.51 µs` P50 / `39.02 µs` P99 signing latency). Using adjoint variation over worst-case orderflow perturbations, we prove a strict $L^1$ Banach contraction theorem ($k < 1$) on active toxic support and verify the bound via **Computer-Assisted Mathematical Proofs** in IEEE 754 directed outward-rounding interval arithmetic ($2^{-53}$ ULP precision) with `0` dynamic memory allocations (`0 ZeroAllocGuard violations`). Across `7,044,653` verified real-world state transitions—comprising `6,495,498` Ethereum Mainnet L1 swaps (`blocks 24,136,053–25,218,797`, Jan 1 – May 31, 2026) and `549,155` Arbitrum One L2 swaps (`blocks 526,265,264–528,594,154`, exact `185.96 hours`)—the contraction factor satisfies $k_{\mathrm{L1}} \in [0.9998889955569699, 0.999888996761089] < 1$ under uncalibrated multi-pool L1 transitions capped at `100 bps` and $k_{\mathrm{L2}} \in [0.003616337056431174, 0.003616337056813516] < 1$ (`99.638%` mean toxic basis attenuation) under calibrated single-pool CEX-DEX gating.
 
 ---
 
@@ -27,19 +27,19 @@ $$
 
 where $W$ is a standard Brownian motion, $\tilde{N}(dt, dz) = N(dt, dz) - \nu(dz)\,dt$ is a compensated Poisson random measure capturing discrete microstructure price jumps, and $\sigma > 0$ is locally bounded instantaneous volatility.
 
-On-chain settlement occurs exclusively at discrete block inclusion epochs `0 = τ₀ < τ₁ < τ₂ < ...`, with inter-block intervals `Δτ = τ_n - τ_{n-1}` (`E[Δτ] ≈ 12 s` on Ethereum Mainnet L1; `E[Δτ] ≈ 0.25 s` on Arbitrum One L2). Between consecutive blocks, the passive on-chain pool mid-price $P$ remains stale whenever no arbitrageur trades, accumulating a dimensionless logarithmic basis divergence measured in basis points (`bps`, `1 bps = 10⁻⁴`):
+On-chain settlement occurs exclusively at discrete block inclusion epochs $0 = \tau_0 < \tau_1 < \tau_2 < \cdots$, with inter-block intervals $\Delta\tau = \tau_n - \tau_{n-1}$ ($\mathbb{E}[\Delta\tau] \approx 12\text{ s}$ on Ethereum Mainnet L1; $\mathbb{E}[\Delta\tau] \approx 0.25\text{ s}$ on Arbitrum One L2). Between consecutive blocks, the passive on-chain pool mid-price $P$ remains stale whenever no arbitrageur trades, accumulating a dimensionless logarithmic basis divergence measured in basis points (`bps`, `1 bps = 10⁻⁴`):
 
 $$
 \Delta_n := 10^4 \left|\ln\left(\frac{S_{\tau_n}}{P_{\tau_n^-}}\right)\right| \ge 0.
 $$
 
-Let `f_base > 0` denote the static baseline pool fee (e.g., `5 bps` = `500` pips on Ethereum Mainnet), and let `I_tox` denote the index set of swaps occurring in toxic basis-divergence regimes:
+Let $f_{\mathrm{base}} > 0$ denote the static baseline pool fee (e.g., `5 bps` = `500` pips on Ethereum Mainnet), and let $\mathcal{I}_{\mathrm{tox}}$ denote the index set of swaps occurring in toxic basis-divergence regimes:
 
 $$
 \mathcal{I}_{\text{tox}} := \{n \in \{1,\dots,N\} : \mathrm{toxic}(n) = \mathrm{true}\}.
 $$
 
-In any static-fee AMM without pre-swap fee modulation, the arbitrageur captures the full net spread whenever `Δ_n > f_base`, transferring expected rebalancing loss directly from passive Liquidity Providers (LPs) to block builders and searchers.
+In any static-fee AMM without pre-swap fee modulation, the arbitrageur captures the full net spread whenever $\Delta_n > f_{\mathrm{base}}$, transferring expected rebalancing loss directly from passive Liquidity Providers (LPs) to block builders and searchers.
 
 ---
 
@@ -72,13 +72,13 @@ Furthermore, because reactive rebalancing cannot complete within the same execut
 
 **LiquidityShield v4** eliminates the $\ge 1$-block inclusion lag by inverting control flow: instead of competing against searchers in a post-facto rebalancing race, the off-chain black-box execution oracle attaches a short-lived cryptographic dynamic-fee commitment (`DynamicFeeOverride`, `384`-byte canonical `hookData`) verified atomically inside `LiquidityShieldV4Hook.beforeSwap()` prior to swap execution.
 
-Let $\hat{\gamma}_n \ge 0$ denote the signed fee override (`feePips`, converted to bps) returned by the oracle, clamped on-chain by `LiquidityShieldV4Hook` to governance bounds `[γ_min, γ_max]` (`[1, 100]` bps on Ethereum Mainnet L1; `[5, 300]` bps during the Arbitrum One stress audit):
+Let $\hat{\gamma}_n \ge 0$ denote the signed fee override (`feePips`, converted to bps) returned by the oracle, clamped on-chain by `LiquidityShieldV4Hook` to governance bounds $[\gamma_{\min}, \gamma_{\max}]$ (`[1, 100]` bps on Ethereum Mainnet L1; `[5, 300]` bps during the Arbitrum One stress audit):
 
 $$
 \gamma_n := \min\!\big(\gamma_{\max},\, \max(\gamma_{\min},\, \hat{\gamma}_n)\big).
 $$
 
-Define the post-gating residual basis operator $\mathcal{T}$ acting on the toxic basis vector $\Delta$ over `I_tox`:
+Define the post-gating residual basis operator $\mathcal{T}$ acting on the toxic basis vector $\Delta$ over $\mathcal{I}_{\mathrm{tox}}$:
 
 $$
 \mathcal{T}_\gamma : \ell^1(\mathcal{I}_{\text{tox}}) \to \ell^1(\mathcal{I}_{\text{tox}}), \qquad (\mathcal{T}_\gamma \Delta)_n := \max(0,\, \Delta_n - \gamma_n), \quad \forall n \in \mathcal{I}_{\text{tox}}.
@@ -103,10 +103,10 @@ $$
 \frac{\partial \Pi_{\text{MEV}}}{\partial u_{\text{net}}} = L_n \sqrt{P_{\tau_n^-}}\,u_{\text{net}} + \mathcal{O}(u_{\text{net}}^2).
 $$
 
-Integrating from $0$ to `u_net` yields the quadratic bound above. In particular, whenever `γ_n ≥ Δ_n`, the residual vanishes identically and zero adversarial MEV is extracted. $\blacksquare$
+Integrating from $0$ to `u_net` yields the quadratic bound above. In particular, whenever $\gamma_n \ge \Delta_n$, the residual vanishes identically and zero adversarial MEV is extracted. $\blacksquare$
 
 ### Theorem 1.3 (Strict L¹ Contraction on Active Toxic Support)
-> Suppose `I_tox` is non-empty with strictly positive aggregate divergence $\|\Delta\| > 0$, and suppose the on-chain governance lower bound satisfies $\gamma_{\min} > 0$. Define the empirical $L^1$ contraction factor:
+> Suppose $\mathcal{I}_{\mathrm{tox}}$ is non-empty with strictly positive aggregate divergence $\|\Delta\| > 0$, and suppose the on-chain governance lower bound satisfies $\gamma_{\min} > 0$. Define the empirical $L^1$ contraction factor:
 
 $$
 k := \frac{\|\mathcal{T}_\gamma \Delta\|_{\ell^1(\mathcal{I}_{\text{tox}})}}{\|\Delta\|_{\ell^1(\mathcal{I}_{\text{tox}})}} = \frac{\sum_{n \in \mathcal{I}_{\text{tox}}} \max(0,\, \Delta_n - \gamma_n)}{\sum_{n \in \mathcal{I}_{\text{tox}}} \Delta_n}.
@@ -114,13 +114,13 @@ $$
 
 > Then $k$ satisfies the strict contraction inequality $0 \le k < 1$. Consequently, on the active toxic subspace, iterated pricing error contraction is bounded geometrically by $k^m \to 0$ as $m \to \infty$ with unique fixed point $0$ by the Banach Fixed-Point Theorem.
 
-**Proof.** Since `γ_n ≥ γ_min > 0` and $\Delta_n > 0$ for every index in `I_tox`, we have for each $n$:
+**Proof.** Since $\gamma_n \ge \gamma_{\min} > 0$ and $\Delta_n > 0$ for every index in $\mathcal{I}_{\mathrm{tox}}$, we have for each $n$:
 
 $$
 0 \le \max(0, \Delta_n - \gamma_n) = \Delta_n - \min(\Delta_n, \gamma_n) < \Delta_n,
 $$
 
-because $\min(\Delta, \gamma) \ge \min(\Delta, \gamma_{\min}) > 0$. Summing over the finite non-empty set `I_tox` yields:
+because $\min(\Delta, \gamma) \ge \min(\Delta, \gamma_{\min}) > 0$. Summing over the finite non-empty set $\mathcal{I}_{\mathrm{tox}}$ yields:
 
 $$
 0 \le \sum_{n \in \mathcal{I}_{\text{tox}}} \max(0, \Delta_n - \gamma_n) = \sum_{n \in \mathcal{I}_{\text{tox}}} \Delta_n - \sum_{n \in \mathcal{I}_{\text{tox}}} \min(\Delta_n, \gamma_n) < \sum_{n \in \mathcal{I}_{\text{tox}}} \Delta_n.
@@ -163,7 +163,7 @@ We evaluate Theorem 1.3 across two complementary real-world regimes totaling **`
 
 The numerical separation between `k_L1 ≈ 0.999889` and `k_L2 ≈ 0.003616` reflects two concrete physical properties of the datasets:
 1. **Cross-Asset Multi-Pool Transition Variance on L1:** The L1 historical stream aggregates sequential swaps across distinct asset pairs (`WETH/USDC`, `WETH/USDT`, `WBTC/WETH`, `USDC/USDT`), producing uncalibrated cross-pool step transitions (`mean_abs_cex_dex_div_bps ≈ 28,613.55` bps) while the Mainnet fee ceiling remains conservatively capped at `γ_max = 100` bps (`1.00%`). Even against this extreme uncalibrated stress envelope, the verified enclosure satisfies `k_hi = 0.999888996761089 < 1.0`, confirming non-expansive contraction under Theorem 1.3.
-2. **Synchronized Single-Pool CEX-DEX Gating on L2:** When the oracle operates on synchronized continuous-time CEX-DEX divergence (`mean_abs_cex_dex_div_bps ≈ 6.2184` bps), dynamic fee overrides eliminate `99.638%` of residual toxic basis (`k_L2 ∈ [0.003616337056431174, 0.003616337056813516]`).
+2. **Synchronized Single-Pool CEX-DEX Gating on L2:** When the oracle operates on synchronized continuous-time CEX-DEX divergence (`mean_abs_cex_dex_div_bps ≈ 6.2184` bps), dynamic fee overrides eliminate `99.638%` of residual toxic basis ($k_{\mathrm{L2}} \in [0.003616337056431174, 0.003616337056813516]$).
 
 ---
 

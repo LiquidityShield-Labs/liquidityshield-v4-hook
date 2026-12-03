@@ -2,7 +2,7 @@
 
 > **Wealth Ergodicity Bounds and Entropic Volatility Drag: An Impossibility Theorem for Promised Cumulative Returns in Algorithmic Asset Management**
 
-This directory provides a self-contained, zero-dependency verification suite enabling any independent referee to validate all theorem invariants, 80-digit `Decimal` / 256-bit multi-horizon drag tables, IEEE 754 (`2^-53 ULP`) outward-rounded enclosures, and SHA-256 cryptographic digests for **Paper V** across **7,281,940 certified events**.
+This directory provides a self-contained, zero-dependency verification suite enabling any independent referee to validate all theorem invariants, 80-digit `Decimal` / 256-bit multi-horizon drag tables, IEEE 754 (`$2^{-53}$ ULP`) outward-rounded enclosures, and SHA-256 cryptographic digests for **Paper V** across **7,281,940 certified events**.
 
 ---
 
@@ -31,7 +31,7 @@ The verifier validates:
 1. **`HASH-P5-*`**: SHA-256 digests against `integrity_hashes.sha256`.
 2. **`BRAND-P5`**: Strict purity scan ensuring zero commercial, brand, or proprietary identifiers.
 3. **`CORPUS-P5`**: Exact event reconciliation (`6,495,498 + 549,155 + 237,287 = 7,281,940`).
-4. **`IEEE-P5`**: Finite ordering (`lo < hi`) and `2^-53` ULP enclosure tightness across all `35` certified intervals.
+4. **`IEEE-P5`**: Finite ordering (`lo < hi`) and $2^{-53}$ ULP enclosure tightness across all `35` certified intervals.
 5. **`THM1-DERG`**: 80-digit `Decimal` verification of $\mathcal{D}_{\text{erg}} = g_{\text{ens}} - g_{\text{time}} > 0$.
 6. **`THM1-JUMP`**: Jump-variance dominance ($\sigma_{\text{jump}}^2 > \sigma_{\text{diff}}^2$ across `7,169` jumps) and orthogonal quadratic-variation additivity.
 7. **`THM2-HORIZ`**: Independent 80-digit recomputation of $\Phi_1(\tau, \bar{c})$, $\Phi_{13/48}(\tau, \bar{c})$, exact TradFi excess drag $\frac{35}{26}\sigma_{\text{tot}}^2\tau$, and impossibility margin $\mathcal{M}(\tau, \bar{c})$ across `1s`, `12s`, `1m`, `1h`, `1d`, `7d`, and `30d`.
