@@ -13,9 +13,9 @@
 
 ## 2. Problem Statement & Empirical Motivation
 Passive Liquidity Providers on discrete-block Automated Market Makers incur Loss-Versus-Rebalancing (LVR) whenever continuous external price discovery moves faster than block inclusion. Across **`7,281,940` certified state transitions** (`6,495,498` Ethereum Mainnet L1 swaps + `549,155` Arbitrum One L2 swaps + `237,287` continuous 7-day telemetry samples), our research demonstrates:
-1. **Endogenous Self-Closure Impossibility (Paper IV, DOI [`10.5281/zenodo.24789599`](https://doi.org/10.5281/zenodo.24789599)):** No deterministic on-chain automaton restricted to its host block clock can eliminate cross-venue entropic leakage ($\Theta_{\text{closure}} > 0$).
-2. **Periodic Rebalancing Drag Floor (Paper V, DOI [`10.5281/zenodo.24790595`](https://doi.org/10.5281/zenodo.24790595)):** Reactive off-chain range-shifting vaults suffer both PBS priority-auction subordination (Paper I) and an unavoidable geometric drag floor $\sqrt{2c\sigma^2/\eta} > 0$ (`1.663%` over 30 days in 24/7 markets).
-3. **Atomic `beforeSwap` Contraction (Papers I–III, DOI [`10.5281/zenodo.24729226`](https://doi.org/10.5281/zenodo.24729226)):** Enforcing EIP-712 dynamic fee overrides inside `beforeSwap` contracts toxic basis by `99.638%` ($k_{\mathrm{L2}} \in [0.003616337056431174, 0.003616337056813516]$) while leaving calm retail swaps untouched.
+1. **Endogenous Self-Closure Impossibility (Paper IV, DOI [`10.5281/zenodo.24789599`](https://doi.org/10.5281/zenodo.24789599)):** No deterministic on-chain automaton restricted to its host block clock can eliminate cross-venue entropic leakage ($`\Theta_{\text{closure}} > 0`$).
+2. **Periodic Rebalancing Drag Floor (Paper V, DOI [`10.5281/zenodo.24790595`](https://doi.org/10.5281/zenodo.24790595)):** Reactive off-chain range-shifting vaults suffer both PBS priority-auction subordination (Paper I) and an unavoidable geometric drag floor $`\sqrt{2c\sigma^2/\eta} > 0`$ (`1.663%` over 30 days in 24/7 markets).
+3. **Atomic `beforeSwap` Contraction (Papers I–III, DOI [`10.5281/zenodo.24729226`](https://doi.org/10.5281/zenodo.24729226)):** Enforcing EIP-712 dynamic fee overrides inside `beforeSwap` contracts toxic basis by `99.638%` ($`k_{\mathrm{L2}} \in [0.003616337056431174, 0.003616337056813516]`$) while leaving calm retail swaps untouched.
 
 ---
 
@@ -29,7 +29,7 @@ Passive Liquidity Providers on discrete-block Automated Market Makers incur Loss
 - Release an MIT-licensed Foundry + TypeScript/Rust reference SDK demonstrating:
   - Canonical `384`-byte EIP-712 `DynamicFeeOverride` encoding and verification compatible with `V4FeeAdapter` / `getProtocolFee`.
   - Standardized Hook Ruleset invariant harnesses (`INV-01`..`INV-05`) that any Uniswap v4 dynamic fee hook team can import into their Foundry CI suite.
-  - Zero-dependency Python 3 IEEE 754 $2^{-53}$ ULP enclosure verification tooling (`verify_enclosures.py`, `verify_paper4.py`, `verify_paper5.py`).
+  - Zero-dependency Python 3 IEEE 754 $`2^{-53}`$ ULP enclosure verification tooling (`verify_enclosures.py`, `verify_paper4.py`, `verify_paper5.py`).
 
 ### Milestone 3: Multi-Pool Mainnet & L2 Telemetry Benchmarks
 - Publish open, reproducible 256-bit empirical benchmark reports across additional Uniswap v4 pairs (`ETH/USDC`, `WBTC/USDC`, `EURC/USDC`) under both calm and high-volatility regimes.

@@ -31,10 +31,10 @@ The verifier validates:
 1. **`HASH-P4-*`**: SHA-256 digests against `integrity_hashes.sha256`.
 2. **`BRAND-P4`**: Strict purity scan ensuring zero commercial, brand, or proprietary identifiers.
 3. **`CORPUS-P4`**: Exact event reconciliation (`6,495,498 + 549,155 + 237,287 = 7,281,940`).
-4. **`IEEE-P4`**: Finite ordering (`lo < hi`) and $2^{-53}$ ULP enclosure tightness across all `20` certified intervals.
-5. **`LEMMA1-P4`**: Causal lag ($\Delta t_{\text{mean}}$, $\Delta t_{\max}$) and discrete block cadence ($\Delta B_{\text{mean}}$) positivity.
-6. **`THM1-P4`**: Independent exact-rational / 80-digit `Decimal` Čech $1$-cocycle holonomy check ($\Omega_H = 0$ on contractible loops vs. $\Omega_H > 0$ under asynchronous torsion) and empirical $\mathfrak{R}$ / $\Omega_H$ bounds.
-7. **`THM2-P4`**: Self-Closure Impossibility ($\Theta_{\text{closure}} > 0$) across $\mathcal{S}_{7\text{d}}$, $\mathcal{L}_1$, and $\mathcal{L}_2$.
+4. **`IEEE-P4`**: Finite ordering (`lo < hi`) and $`2^{-53}`$ ULP enclosure tightness across all `20` certified intervals.
+5. **`LEMMA1-P4`**: Causal lag ($`\Delta t_{\text{mean}}`$, $`\Delta t_{\max}`$) and discrete block cadence ($`\Delta B_{\text{mean}}`$) positivity.
+6. **`THM1-P4`**: Independent exact-rational / 80-digit `Decimal` Čech $1$-cocycle holonomy check ($`\Omega_H = 0`$ on contractible loops vs. $`\Omega_H > 0`$ under asynchronous torsion) and empirical $`\mathfrak{R}`$ / $`\Omega_H`$ bounds.
+7. **`THM2-P4`**: Self-Closure Impossibility ($`\Theta_{\text{closure}} > 0`$) across $`\mathcal{S}_{7\text{d}}`$, $`\mathcal{L}_1`$, and $`\mathcal{L}_2`$.
 8. **`THM3-P4`**: Quantized information flux phase separation (`HomotopyRupture` at `56.20%` dominance).
 9. **`SYNC-P4`**: Verbatim digit-for-digit presence of all `20` `[lo, hi]` intervals in both `paper4.md` and `paper4.tex`.
 

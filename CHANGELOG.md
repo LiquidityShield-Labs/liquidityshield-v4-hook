@@ -7,8 +7,8 @@ All notable releases and verified deployment milestones for `LiquidityShield-Lab
 ### Added
 - **Publication-Grade Quantitative Research Series (`research/`)**:
   - `research/paper1_execution_latency_and_contraction.md`: Sub-Block Execution Latency, Continuous-Time CEX-DEX Divergence, and Banach Contraction ($k < 1$) via Atomic `beforeSwap` Attestations.
-  - `research/paper2_boundary_depletion_and_onsager_dissipation.md`: Non-Linear Continuum Mechanics of Concentrated Liquidity, Tick-Edge Manifold Collapse ($\nu_c$, $\alpha$), and Onsager Anomalous Dissipation Regularization ($\beta_c$).
-  - `research/paper3_formal_hook_security_and_invariants.md`: Formal Security Invariants, Spectral Security Gap ($\delta > 0$), Bounded Dynamic Fee Envelopes, and Non-Custodial Liveness Guarantees for Institutional Uniswap v4 Hooks.
+  - `research/paper2_boundary_depletion_and_onsager_dissipation.md`: Non-Linear Continuum Mechanics of Concentrated Liquidity, Tick-Edge Manifold Collapse ($`\nu_c`$, $`\alpha`$), and Onsager Anomalous Dissipation Regularization ($`\beta_c`$).
+  - `research/paper3_formal_hook_security_and_invariants.md`: Formal Security Invariants, Spectral Security Gap ($`\delta > 0`$), Bounded Dynamic Fee Envelopes, and Non-Custodial Liveness Guarantees for Institutional Uniswap v4 Hooks.
 - **Synchronized Dual-Regime Benchmark Summaries & Verifier (`benchmarks/`)**:
   - Added `benchmarks/l1_long_horizon_summary.json` (`6,495,498` verified `WETH/USDC/USDT/WBTC` Ethereum Mainnet L1 swaps from `27,111,105` raw across `PAR1`-verified partitions `2026_01`, `2026_02`, `2026_04`, `2026_05`; blocks `24,136,053–25,218,797`).
   - Added `benchmarks/l2_185_96h_stress_summary.json` (`549,155` total / `237,327` strict institutional Arbitrum One L2 swaps across exact block-derived `185.96 hours`, blocks `526,265,264–528,594,154`; `348 / 348` verification suites, `32,768` stateful invariant calls).

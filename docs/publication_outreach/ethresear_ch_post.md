@@ -20,14 +20,14 @@ By inverting control flow into `beforeSwap` via short-lived `384`-byte EIP-712 `
 Modeling concentrated liquidity density `ρ(x, t)` as a continuum conservation system over log-price ticks reveals a Rankine-Hugoniot velocity shock at piecewise-constant tick boundaries and an Onsager-type anomalous LVR dissipation floor in the `ν → 0⁺` limit when price paths have Hölder regularity `h ≤ 1/3`. Enforcing a Navier-slip boundary fee condition `β ≥ β_c > 0` dampens tick-edge cascades—empirically compressing the collapse scaling exponent from `α_L1 ≈ 0.9927` (unregularized L1) to `α_L2 ≈ 0.1791` (gated L2).
 
 #### 3. Dual-Regime Computer-Assisted Interval Verification (`7,044,653` Swaps)
-All empirical bounds are verified via IEEE 754 directed outward-rounding interval arithmetic ($2^{-53}$ ULP precision) with `0` dynamic memory allocations (`0 ZeroAllocGuard violations`):
+All empirical bounds are verified via IEEE 754 directed outward-rounding interval arithmetic ($`2^{-53}`$ ULP precision) with `0` dynamic memory allocations (`0 ZeroAllocGuard violations`):
 - **Ethereum Mainnet L1 (`6,495,498` verified `WETH/USDC/USDT/WBTC` swaps, blocks `24,136,053–25,218,797`, Jan–May 2026, `PAR1`-gated from `27,111,105` raw swaps):**
-  - Contraction factor $k_{\mathrm{L1}} \in [0.9998889955569699, 0.999888996761089] < 1$
+  - Contraction factor $`k_{\mathrm{L1}} \in [0.9998889955569699, 0.999888996761089] < 1`$
   - Critical depletion `ν_{c,L1} ∈ [673.7199226581185, 673.7199229481622]` (`2,758,541` collapses)
   - Collapse exponent `α_L1 ∈ [0.9927445049613922, 0.9927445091577914]`
   - Post-impact fee capture: `$24,372,371.50`
 - **Arbitrum One L2 Out-of-Sample Stress Audit (`549,155` total / `237,327` strict institutional swaps, exact `185.96 hours`, blocks `526,265,264–528,594,154`):**
-  - Contraction factor $k_{\mathrm{L2}} \in [0.003616337056431174, 0.003616337056813516] < 1$ (`99.638%` toxic basis attenuation)
+  - Contraction factor $`k_{\mathrm{L2}} \in [0.003616337056431174, 0.003616337056813516] < 1`$ (`99.638%` toxic basis attenuation)
   - Collapse exponent `α_L2 ∈ [0.17912553320032645, 0.17912553320169838]` (`6,407` collapses)
   - Pre-impact LVR prevented: `$39,110.52` | Post-impact fee capture: `$186,190.88`
 

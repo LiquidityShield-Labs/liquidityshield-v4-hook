@@ -25,6 +25,6 @@ We are sharing the open-source verification suite, live Ethereum Mainnet deploym
 5. **Non-Reverting Liveness (`INV-05`)**: Empty, malformed (`!= 384` bytes), or expired `hookData` never reverts user swaps—falling back cleanly to `defaultPoolFeeBps` via `DefensiveFeeFallbackTriggered`.
 
 #### Empirical & Formal Verification Summary
-- **`7,044,653` Real-World Swaps Verified** under IEEE 754 outward-rounding intervals ($2^{-53}$ ULP, `0` `ZeroAllocGuard` violations): `6,495,498` Ethereum Mainnet L1 swaps (Jan–May 2026) + `549,155` Arbitrum One L2 stress swaps (`185.96 hours`, `$39,110.52` pre-impact LVR prevented, `$186,190.88` post-impact fee capture).
+- **`7,044,653` Real-World Swaps Verified** under IEEE 754 outward-rounding intervals ($`2^{-53}`$ ULP, `0` `ZeroAllocGuard` violations): `6,495,498` Ethereum Mainnet L1 swaps (Jan–May 2026) + `549,155` Arbitrum One L2 stress swaps (`185.96 hours`, `$39,110.52` pre-impact LVR prevented, `$186,190.88` post-impact fee capture).
 - **`348 / 348` Verification Suites** (`32,768` stateful Foundry invariant calls, `0` reverts; Slither `v0.11.6` `0 High / 0 Medium`).
 - **One-Command Audit**: `python benchmarks/verify/verify_enclosures.py` (`27/27 PASS`).
