@@ -90,6 +90,8 @@ All empirical metrics are certified via **IEEE 754 directed outward-rounding int
 
 Full machine-verifiable summaries and SHA-256 digests are anchored in [`benchmarks/l1_long_horizon_summary.json`](benchmarks/l1_long_horizon_summary.json), [`benchmarks/l2_185_96h_stress_summary.json`](benchmarks/l2_185_96h_stress_summary.json), [`benchmarks/integrity_hashes.sha256`](benchmarks/integrity_hashes.sha256), and [`benchmarks/verify/verify_enclosures.py`](benchmarks/verify/verify_enclosures.py).
 
+For live public testnet execution telemetry, see [`live_72h_telemetry_report.md`](live_72h_telemetry_report.md) and [`docs/TESTNET_PROOF.md`](docs/TESTNET_PROOF.md) (**Base Sepolia `84532`**: `15/15` deployment & scenario txs, `15,069 / 15,073` (`99.97%`) live `verifyFeeOverride` cycles at `315 ms` avg RPC round-trip, `1,500 bps` (`15%`) protocol share, and `0` ETH custodied).
+
 ---
 
 ## Quantitative Research Monographs (`Papers I–V`)
