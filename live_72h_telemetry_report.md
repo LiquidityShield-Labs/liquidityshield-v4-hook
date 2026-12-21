@@ -1,15 +1,15 @@
-# LiquidityShield v4 — Live 72-Hour Telemetry & Execution Report
+# LiquidityShield v4 — Archived 51.60-Hour Testnet Telemetry & Execution Report
 
 > **Generated:** `2026-12-05T18:03:53Z` (`2026-12-05T21:03:53+03:00`)
-> **Scope note:** The only live 72-hour run is the **Base Sepolia (`84532`) signing/verification bridge** on `liquidityshield-vps`. Ethereum Mainnet was checked read-only: **no engine transactions, rebalances, or fee updates were observed there.** Mainnet figures below are therefore state checks, not execution counts.
+> **Scope note:** This report archives the **51.60-hour continuous window** (`71.7%` of a planned 72h run) of the **Base Sepolia (`84532`) signing/verification bridge** on `liquidityshield-vps` prior to VPS decommission. Ethereum Mainnet was checked read-only: **no engine transactions, rebalances, or fee updates were observed there.** Mainnet figures below are therefore state checks, not execution counts.
 
 ## 1. System Health & Uptime
 
 | Component | Status | Telemetry |
 | :--- | :---: | :--- |
-| Bridge (`tmux: ls-testnet-bridge`) | **ONLINE** | `liquidityshield-vps:/opt/liquidityshield-testnet-bridge` |
-| Window | Active | `2026-12-03T14:26:59Z` → `2026-12-05T18:02:51Z` |
-| Elapsed / remaining | **71.7%** | `185,751 s` (**51.60 h**) elapsed · **~20.4 h** remaining (ends ~`2026-12-06T14:27Z`) |
+| Bridge (`tmux: ls-testnet-bridge`) | **ARCHIVED** | `liquidityshield-vps:/opt/liquidityshield-testnet-bridge` (decommissioned) |
+| Window | Archived | `2026-12-03T14:26:59Z` → `2026-12-05T18:02:51Z` |
+| Duration | **51.60 h** | `185,751 s` continuous archived window (`71.7%` of planned 72h window) |
 | Cycles | **99.97% pass** | `15,073` total · **`15,069` verified** · `4` errors |
 | Errors | Stable | Last error `2026-12-03T18:57Z`; **none in the last ~47 h**; last 5 cycles all verified |
 | Round-trip latency | Nominal | min `180 ms` · avg **`315 ms`** · max `11,104 ms` (L2 blocks `66,930,751 → 67,859,513`) |
@@ -50,6 +50,6 @@
 
 ## 5. Actionable Summary
 
-- **No parameter tuning needed.** Leave the bridge untouched until the window ends (~20 h).
+- **No parameter tuning needed.** The archived 51.60-hour Base Sepolia bridge run (`15,069 / 15,073` verified, `99.97%` pass rate) is sealed as-is.
 - Neither external submission has received any response yet.
-- If a true Mainnet canary is intended, note it is not running: only the Base Sepolia bridge is.
+- If a true Mainnet canary is intended, note it is not running yet: only the archived Base Sepolia bridge run is recorded here.

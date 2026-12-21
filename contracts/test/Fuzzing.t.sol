@@ -337,4 +337,102 @@ contract FuzzingTest is LiquidityShieldTestBase {
         }
         assert(revertedAddLiq);
     }
+
+    function testFuzz_exactOutputSwapAccruesProtocolFeeOnInputCurrency(
+        uint24 rawFeePips,
+        uint64 nonce,
+        uint64 inAmountRaw,
+        bool zeroForOne
+    ) public {
+        if (nonce == 0) nonce = 1;
+        uint24 validFee = uint24(uint256(rawFeePips) % (verifier.MAX_FEE_PIPS() + 1));
+        uint128 inAmount = uint128(1_000_000 + (uint256(inAmountRaw) % 1_000_000_000_000));
+
+        bytes memory hookData = _buildCanonicalHookData(
+            verifier,
+            TEST_SIGNER_PK,
+            address(poolManager),
+            dynamicPoolId,
+            validFee,
+            uint64(block.number + 2),
+            uint64(block.timestamp * 1000 + 60_000),
+            nonce
+        );
+
+        // Exact-output swap: amountSpecified > 0, so unspecified currency is the INPUT currency
+        SwapParams memory params = SwapParams({
+            zeroForOne: zeroForOne, amountSpecified: int256(500_000), sqrtPriceLimitX96: 0
+        });
+        BalanceDelta delta = zeroForOne
+            ? toBalanceDelta(-int128(inAmount), int128(500_000))
+            : toBalanceDelta(int128(500_000), -int128(inAmount));
+
+        (bytes4 sel,, uint24 lpFeeOverride, bytes4 afterSel, int128 hookDelta) = poolManager.executeSwap(
+            IHooks(address(hook)), address(this), dynamicPoolKey, params, delta, hookData, ""
+        );
+        assert(sel == IHooks.beforeSwap.selector);
+        assert(afterSel == IHooks.afterSwap.selector);
+
+        uint24 clamped = validFee < hook.minFeePips()
+            ? hook.minFeePips()
+            : (validFee > hook.maxFeePips() ? hook.maxFeePips() : validFee);
+        uint24 expectedProtocolFee =
+            uint24((uint256(clamped) * hook.protocolFeeShareBps()) / hook.BPS_DENOMINATOR());
+        uint24 expectedLpFee = clamped - expectedProtocolFee;
+
+        assert((lpFeeOverride & hook.OVERRIDE_FEE_FLAG()) != 0);
+        assert((lpFeeOverride & ~hook.OVERRIDE_FEE_FLAG()) == expectedLpFee);
+
+        Currency expectedUnspecified =
+            zeroForOne ? dynamicPoolKey.currency0 : dynamicPoolKey.currency1;
+        uint256 expectedAccrued =
+            (uint256(inAmount) * uint256(expectedProtocolFee)) / uint256(hook.MAX_FEE_PIPS());
+        assert(uint256(int256(hookDelta)) == expectedAccrued);
+        assert(hook.accruedProtocolFeesByCurrency(expectedUnspecified) == expectedAccrued);
+    }
+
+    function test_ownershipRotationRevokesOldAuthorizedCaller() public {
+        address newOwner = address(0x9001);
+        address newRecipient = address(0x9002);
+
+        // Rotate ownership on both contracts
+        vm.startPrank(OWNER);
+        hook.transferOwnership(newOwner);
+        verifier.transferOwnership(newOwner);
+        vm.stopPrank();
+
+        // New owner executes the 3-step hygiene checklist: revoke old owner caller + update recipient
+        vm.startPrank(newOwner);
+        verifier.setAuthorizedCaller(OWNER, false);
+        hook.setProtocolFeeConfig(newRecipient, hook.protocolFeeShareBps());
+        vm.stopPrank();
+
+        assert(hook.owner() == newOwner);
+        assert(verifier.owner() == newOwner);
+        assert(hook.protocolFeeRecipient() == newRecipient);
+        assert(!verifier.authorizedCallers(OWNER));
+
+        // Verify revoked previous owner can no longer call verifyAndApplyFeeOverride directly
+        AdaptiveFeeHookVerifier.DynamicFeeOverride memory data =
+            AdaptiveFeeHookVerifier.DynamicFeeOverride({
+                chainId: block.chainid,
+                pool: address(poolManager),
+                poolId: dynamicPoolId,
+                feePips: 500,
+                validUntilBlock: uint64(block.number + 5),
+                validUntilTimestampMs: uint64(block.timestamp * 1000 + 60_000),
+                nonce: 999
+            });
+        (uint8 v, bytes32 r, bytes32 s) = vm.sign(TEST_SIGNER_PK, verifier.hashTypedDataV4(data));
+        bytes memory sig = abi.encodePacked(r, s, v);
+
+        vm.prank(OWNER);
+        bool revertedOldOwner;
+        try verifier.verifyAndApplyFeeOverride(data, dynamicPoolId, sig) {
+            revertedOldOwner = false;
+        } catch (bytes memory err) {
+            revertedOldOwner = bytes4(err) == AdaptiveFeeHookVerifier.UnauthorizedCaller.selector;
+        }
+        assert(revertedOldOwner);
+    }
 }

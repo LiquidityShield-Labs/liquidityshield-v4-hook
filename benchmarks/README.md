@@ -37,9 +37,9 @@ All empirical parameters are certified via IEEE 754 binary64 directed outward-ro
 ## 2. Verification & Static Analysis Suite Breakdown
 
 - **Total Cross-Stack Verification Suites**: **`348 / 348`** passing (`123` Solidity/Foundry/FFI + `225` off-chain Rust engine suites; `100.0%` pass rate)
-- **Public Standalone Foundry Suite (`contracts/test/`)**: `13 / 13` suites:
+- **Public Standalone Foundry Suite (`contracts/test/`)**: `15 / 15` suites:
   - **Stateful Foundry Invariants (`InvariantsTest`)**: `5` invariants × `256` runs × `128` call depth = **`32,768` stateful property-based calls** (`0` reverts) across `INV-01`..`INV-05`
-  - **Stateless Foundry Fuzzing (`FuzzingTest`)**: `5` fuzz harnesses × `1,000` runs (`5,000` runs) + `3` deterministic unit checks
+  - **Stateless Foundry Fuzzing (`FuzzingTest`)**: `6` fuzz harnesses × `1,000` runs (`6,000` runs) + `4` deterministic unit checks
 - **Static Security Analysis**: Slither `v0.11.6` (`0 High / 0 Medium` findings in `LiquidityShieldV4Hook.sol` and `AdaptiveFeeHookVerifier.sol`; see [`docs/SECURITY_MODEL.md`](../docs/SECURITY_MODEL.md))
 - **Repository Foundry Suite**: Run `cd contracts && forge fmt --check && forge build --sizes && forge test -vvv && forge snapshot --check`
 

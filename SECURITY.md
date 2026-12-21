@@ -28,7 +28,7 @@
 ## Static & Automated Audit Posture
 
 - **Static Analysis (`Slither v0.11.6`)**: `0 High` and `0 Medium` findings across `LiquidityShieldV4Hook.sol` and `AdaptiveFeeHookVerifier.sol` (disposition in [`docs/SECURITY_MODEL.md`](docs/SECURITY_MODEL.md); contract source digests in [`benchmarks/integrity_hashes.sha256`](benchmarks/integrity_hashes.sha256)).
-- **Automated Verification**: Public standalone Foundry suite in `contracts/test/` (`13` suites: `5` stateful invariants × `256` runs = `32,768` calls with `0` reverts, `5` stateless fuzz suites × `1,000` runs = `5,000` runs, and `3` deterministic unit suites) within `348 / 348` total cross-stack verification suites (`123` Solidity/Foundry/FFI + `225` off-chain Rust engine suites), verified alongside deterministic SHA-256 and IEEE 754 enclosure checks via `python benchmarks/verify/verify_enclosures.py` (`41/41 PASS`) and `.github/workflows/ci.yml`.
+- **Automated Verification**: Public standalone Foundry suite in `contracts/test/` (`15` suites: `5` stateful invariants × `256` runs = `32,768` calls with `0` reverts, `6` stateless fuzz suites × `1,000` runs = `6,000` runs, and `4` deterministic unit suites) within `348 / 348` total cross-stack verification suites (`123` Solidity/Foundry/FFI + `225` off-chain Rust engine suites), verified alongside deterministic SHA-256 and IEEE 754 enclosure checks via `python benchmarks/verify/verify_enclosures.py` (`41/41 PASS`) and `.github/workflows/ci.yml`.
 - **Ownership Rotation Hygiene**: When rotating `owner`, execute `transferOwnership(newOwner)` on both contracts, explicitly revoke `verifier.setAuthorizedCaller(previousOwner, false)`, and update `hook.setProtocolFeeConfig(newRecipient, shareBps)`.
 
 ## Out of Scope
