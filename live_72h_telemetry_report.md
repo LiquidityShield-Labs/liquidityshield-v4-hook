@@ -1,25 +1,25 @@
-# LiquidityShield v4 — Archived 51.60-Hour Testnet Telemetry & Execution Report
+# LiquidityShield v4 — Completed 72-Hour Testnet Telemetry & Execution Report
 
-> **Generated:** `2026-12-05T18:03:53Z` (`2026-12-05T21:03:53+03:00`)
-> **Scope note:** This report archives the **51.60-hour continuous window** (`71.7%` of a planned 72h run) of the **Base Sepolia (`84532`) signing/verification bridge** on `liquidityshield-vps` prior to VPS decommission. Ethereum Mainnet was checked read-only: **no engine transactions, rebalances, or fee updates were observed there.** Mainnet figures below are therefore state checks, not execution counts.
+> **Window Completed:** `2026-12-03T14:26:59Z` → `2026-12-06T14:26:56Z` (`259,195 s` = **`72.00 h`**, `100.0%` complete)
+> **Scope note:** This report records the completed **72.00-hour continuous run** of the **Base Sepolia (`84532`) signing/verification bridge** (`bridge-72h.jsonl`, `4,522,030` bytes, `21,063` cycles). Ethereum Mainnet was checked read-only: **no engine transactions, rebalances, or fee updates were observed there.** Mainnet figures below are therefore state checks, not execution counts.
 
 ## 1. System Health & Uptime
 
 | Component | Status | Telemetry |
 | :--- | :---: | :--- |
-| Bridge (`tmux: ls-testnet-bridge`) | **ARCHIVED** | `liquidityshield-vps:/opt/liquidityshield-testnet-bridge` (decommissioned) |
-| Window | Archived | `2026-12-03T14:26:59Z` → `2026-12-05T18:02:51Z` |
-| Duration | **51.60 h** | `185,751 s` continuous archived window (`71.7%` of planned 72h window) |
-| Cycles | **99.97% pass** | `15,073` total · **`15,069` verified** · `4` errors |
-| Errors | Stable | Last error `2026-12-03T18:57Z`; **none in the last ~47 h**; last 5 cycles all verified |
-| Round-trip latency | Nominal | min `180 ms` · avg **`315 ms`** · max `11,104 ms` (L2 blocks `66,930,751 → 67,859,513`) |
+| Bridge (`bridge-72h.jsonl`) | **COMPLETED** | Archived from `/opt/liquidityshield/liquidityshield-testnet-bridge/logs/bridge-72h.jsonl` |
+| Window | Completed | `2026-12-03T14:26:59Z` → `2026-12-06T14:26:56Z` |
+| Duration | **72.00 h (100%)** | `259,195 s` continuous completed run |
+| Cycles | **99.98% pass** | `21,063` total · **`21,059` verified** · `4` errors (`0.02%`) |
+| Errors | Stable | `2× verifyFeeOverride` + `2× hashTypedDataV4` transient RPC `cast call` errors; last error `2026-12-03T18:57Z` (**0 errors in final ~67.5 h**) |
+| Round-trip latency | Nominal | min `180 ms` · avg **`298 ms`** · P50 `241 ms` · P99 `1,001 ms` · max `11,104 ms` (L2 blocks `66,930,751 → 68,226,735`) |
 | Ethereum Mainnet RPC | Online | head `26,565,641` |
 
 ## 2. On-Chain Execution & Invariants
 
 **Ethereum Mainnet (read-only):** Hook `0x2aceC208…40c4` and Verifier `0x10FaEd56…708e` hold `0` ETH; `totalAccruedProtocolFees = 0`; `0` hook events in the last 500 blocks; fee bounds `min 100 / default 500 / max 10,000` pips, protocol share `1,500` bps (all unchanged).
 
-**Base Sepolia:** `15/15` deployment + scenario txs succeeded (`6,596,346` gas); `15,069` off-chain-signed `verifyFeeOverride` calls verified by authorized signer `0x7332…F312`. These are `eth_call` verifications, not state-changing transactions.
+**Base Sepolia:** `15/15` deployment + scenario txs succeeded (`6,596,346` gas); `21,059` off-chain-signed `verifyFeeOverride` calls verified by authorized signer `0x7332…F312` across `72.00` hours. These are `eth_call` verifications, not state-changing transactions.
 
 | Invariant | Status | Evidence |
 | :--- | :---: | :--- |
@@ -50,6 +50,6 @@
 
 ## 5. Actionable Summary
 
-- **No parameter tuning needed.** The archived 51.60-hour Base Sepolia bridge run (`15,069 / 15,073` verified, `99.97%` pass rate) is sealed as-is.
+- **No parameter tuning needed.** The completed 72.00-hour Base Sepolia bridge run (`21,059 / 21,063` verified, `99.98%` pass rate, `0` errors in the final ~67.5 h) is sealed.
 - Neither external submission has received any response yet.
-- If a true Mainnet canary is intended, note it is not running yet: only the archived Base Sepolia bridge run is recorded here.
+- If a true Mainnet canary is intended, note it is not running swap load yet: only the completed 72.00h Base Sepolia bridge run is recorded here.

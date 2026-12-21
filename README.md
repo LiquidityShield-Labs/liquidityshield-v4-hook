@@ -90,7 +90,7 @@ All empirical metrics are certified via **IEEE 754 directed outward-rounding int
 
 Full machine-verifiable summaries and SHA-256 digests are anchored in [`benchmarks/l1_long_horizon_summary.json`](benchmarks/l1_long_horizon_summary.json), [`benchmarks/l2_185_96h_stress_summary.json`](benchmarks/l2_185_96h_stress_summary.json), [`benchmarks/integrity_hashes.sha256`](benchmarks/integrity_hashes.sha256), and [`benchmarks/verify/verify_enclosures.py`](benchmarks/verify/verify_enclosures.py).
 
-For live public testnet execution telemetry, see [`live_72h_telemetry_report.md`](live_72h_telemetry_report.md) and [`docs/TESTNET_PROOF.md`](docs/TESTNET_PROOF.md) (**Base Sepolia `84532`**: `15/15` deployment & scenario txs, `15,069 / 15,073` (`99.97%`) live `verifyFeeOverride` cycles at `315 ms` avg RPC round-trip, `1,500 bps` (`15%`) protocol share, and `0` ETH custodied).
+For live public testnet execution telemetry, see [`live_72h_telemetry_report.md`](live_72h_telemetry_report.md) and [`docs/TESTNET_PROOF.md`](docs/TESTNET_PROOF.md) (**Base Sepolia `84532`**: `15/15` deployment & scenario txs, completed `72.00 h` run with `21,059 / 21,063` (`99.98%`) live `verifyFeeOverride` cycles at `298 ms` avg / `241 ms` P50 RPC round-trip, `1,500 bps` (`15%`) protocol share, and `0` ETH custodied).
 
 ---
 
@@ -140,7 +140,7 @@ liquidityshield-v4-hook/
 ├── CONTRIBUTING.md                                               # Contributor guardrails & local verification workflow
 ├── LICENSE                                                       # MIT License
 ├── CITATION.cff                                                  # GitHub / Zenodo academic citation metadata (v1.2.0)
-├── live_72h_telemetry_report.md                                  # Archived 51.60h Base Sepolia bridge telemetry & Mainnet state check
+├── live_72h_telemetry_report.md                                  # Completed 72.00h Base Sepolia bridge telemetry & Mainnet state check
 ├── arxiv_packages/                                               # Standalone arXiv LaTeX packages (Papers IV & V)
 ├── .github/workflows/ci.yml                                      # Foundry CI + SHA-256 / IEEE 754 enclosure verifier
 ├── contracts/
