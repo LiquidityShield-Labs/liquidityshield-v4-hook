@@ -20,6 +20,7 @@ testnet-bridge-bundle.tar.gz
 .env.testnet
 
 # Non-public drafts, outreach templates & helper scripts (local-only)
+arxiv_packages/
 grants_submissions/
 docs/publication_outreach/
 *_audit.py

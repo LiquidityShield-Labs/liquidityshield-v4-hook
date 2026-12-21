@@ -141,7 +141,6 @@ liquidityshield-v4-hook/
 ├── LICENSE                                                       # MIT License
 ├── CITATION.cff                                                  # GitHub / Zenodo academic citation metadata (v1.2.0)
 ├── live_72h_telemetry_report.md                                  # Completed 72.00h Base Sepolia bridge telemetry & Mainnet state check
-├── arxiv_packages/                                               # Standalone arXiv LaTeX packages (Papers IV & V)
 ├── .github/workflows/ci.yml                                      # Foundry CI + SHA-256 / IEEE 754 enclosure verifier
 ├── contracts/
 │   ├── foundry.toml                                              # Solc 0.8.26, Cancun EVM, fuzz & invariant config
