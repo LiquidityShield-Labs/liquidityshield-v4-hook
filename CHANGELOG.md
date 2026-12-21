@@ -27,5 +27,5 @@ All notable releases and verified deployment milestones for `LiquidityShield-Lab
   - Added `benchmarks/integrity_hashes.sha256`, `benchmarks/gas_profile.md`, and `benchmarks/README.md` covering the Arbitrum One high-frequency stress audit (`185.96 hrs` block-derived window, `549,155` total / `237,327` strict institutional swaps, `16.51 µs` P50 / `39.02 µs` P99 signing latency) and SHA-256 audit digests.
 - **Verification & Documentation Suite**:
   - Added Foundry stateful invariant suite (`contracts/test/Invariants.t.sol`), property-based fuzz suite (`contracts/test/Fuzzing.t.sol`), and deterministic Mainnet verification script (`contracts/script/VerifyDeployment.s.sol`).
-  - Added `docs/ARCHITECTURE.md`, `docs/SECURITY_MODEL.md`, `docs/INTEGRATION_GUIDE.md`, `SECURITY.md`, and the `research/` Quantitative Research Hub.
+  - Added `docs/ARCHITECTURE.md`, `docs/SECURITY_MODEL.md`, `docs/INTEGRATION.md`, `SECURITY.md`, and the `research/` Quantitative Research Hub.
   - Added GitHub Actions CI workflow (`.github/workflows/ci.yml`) enforcing formatting, contract sizes, tests, and gas snapshots.

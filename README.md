@@ -73,7 +73,7 @@ flowchart TD
 
 ## Dual-Regime Computer-Assisted Verification Summary
 
-All empirical metrics are certified via **IEEE 754 directed outward-rounding interval arithmetic** (`[lo, hi]` enclosures at $`2^{-53}`$ ULP machine precision) with **`0` dynamic memory allocations (`0 ZeroAllocGuard violations`)** across **`7,044,653`** verified real-world state transitions and **`348 / 348`** verification suites (`32,768` stateful property-based Foundry invariant calls, `0` reverts; Slither `v0.11.6`: `0 High / 0 Medium`):
+All empirical metrics are certified via **IEEE 754 directed outward-rounding interval arithmetic** (`[lo, hi]` enclosures at $`2^{-53}`$ ULP machine precision) with **`0` dynamic memory allocations (`0 ZeroAllocGuard violations`)** across **`7,044,653`** verified real-world state transitions and **`348 / 348`** cross-stack verification suites (`13` standalone public Foundry suites in `contracts/test/` with `32,768` stateful invariant calls and `0` reverts, within `123` Solidity/Foundry/FFI + `225` off-chain Rust engine suites; Slither `v0.11.6`: `0 High / 0 Medium`):
 
 | Empirical Metric / Enclosure | Ethereum Mainnet L1 (Jan–May 2026) | Arbitrum One L2 (`185.96 hrs` Stress) |
 | :--- | :---: | :---: |
@@ -139,7 +139,9 @@ liquidityshield-v4-hook/
 ├── CHANGELOG.md                                                  # Release & deployment audit log
 ├── CONTRIBUTING.md                                               # Contributor guardrails & local verification workflow
 ├── LICENSE                                                       # MIT License
-├── CITATION.cff                                                  # GitHub / Zenodo academic citation metadata (v1.1.0)
+├── CITATION.cff                                                  # GitHub / Zenodo academic citation metadata (v1.2.0)
+├── live_72h_telemetry_report.md                                  # Base Sepolia 72h bridge telemetry & Mainnet state check
+├── arxiv_packages/                                               # Standalone arXiv LaTeX packages (Papers IV & V)
 ├── .github/workflows/ci.yml                                      # Foundry CI + SHA-256 / IEEE 754 enclosure verifier
 ├── contracts/
 │   ├── foundry.toml                                              # Solc 0.8.26, Cancun EVM, fuzz & invariant config

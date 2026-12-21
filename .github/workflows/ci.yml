@@ -37,4 +37,7 @@ jobs:
 
       - name: Verify SHA-256 digests and IEEE 754 interval enclosures
         working-directory: .
-        run: python3 benchmarks/verify/verify_enclosures.py
+        run: |
+          python3 benchmarks/verify/verify_enclosures.py
+          python3 research/paper-4/verify/verify_paper4.py
+          python3 research/paper-5/verify/verify_paper5.py

@@ -64,7 +64,7 @@ $$
 ### Theorem 3.3 (`INV-04`: Multi-Dimensional EIP-712 Domain Binding, EIP-2 Canonical Low-s & Monotonic Nonce Non-Replayability)
 > Assuming `secp256k1` Existential Unforgeability under Chosen Message Attacks (EUF-CMA) and `keccak256` collision resistance, no PPT adversary can reuse or cross-domain replay a valid `DynamicFeeOverride` attestation across distinct chain IDs (including post-fork `block.chainid`), `PoolManager` addresses, `PoolId`s, expired blocks/timestamps, or malleable $(r, n-s)$ ECDSA signatures.
 
-**Proof.** `AdaptiveFeeHookVerifier.DOMAIN_SEPARATOR()` dynamically recomputes `_buildDomainSeparator(block.chainid)` whenever `block.chainid != _CACHED_CHAIN_ID`, binding `verifyingContract = address(this)`. `hashDynamicFeeOverride` hashes all 7 fields including `chainId`, `pool`, and `poolId`. `_validateOverrideEnvelope` requires `overrideData.chainId == block.chainid`, `overrideData.pool == _authorizedPool` (`address(poolManager)`), `overrideData.poolId == expectedPoolId != 0`, `block.number <= validUntilBlock`, `block.timestamp * 1000 <= validUntilTimestampMs`, `nonce != 0`, `nonce >= minValidNonce[poolId]`, and `!usedNonces[poolId][nonce]`. `_recoverAuthorizedSigner` enforces `signature65.length == 65`, `uint256(s) <= SECP256K1N_HALF` (EIP-2 malleability elimination), `v in {27, 28}`, and `authorizedSigners[ecrecover(digest, v, r, s)]`. `_applyFeeOverride` marks `usedNonces[poolId][nonce] = true` atomically upon verification, rendering replay impossible. $`\blacksquare`$
+**Proof.** `AdaptiveFeeHookVerifier.DOMAIN_SEPARATOR()` dynamically recomputes `_buildDomainSeparator(block.chainid)` whenever `block.chainid != _CACHED_CHAIN_ID`, binding `verifyingContract = address(this)`. `hashDynamicFeeOverride` hashes all 7 fields including `chainId`, `pool`, and `poolId`. `LiquidityShieldV4Hook.verifyFeeOverrideAndSplit` enforces `overrideData.pool == address(poolManager)`, while `_validateOverrideEnvelope` requires `overrideData.chainId == block.chainid`, `overrideData.pool != address(0)`, `overrideData.poolId == expectedPoolId != 0`, `block.number <= validUntilBlock`, `block.timestamp * 1000 <= validUntilTimestampMs`, `nonce != 0`, `nonce >= minValidNonce[poolId]`, and `!usedNonces[poolId][nonce]`. `_recoverAuthorizedSigner` enforces `signature65.length == 65`, `uint256(s) <= SECP256K1N_HALF` (EIP-2 malleability elimination), `v in {27, 28}`, and `authorizedSigners[ecrecover(digest, v, r, s)]`. `_applyFeeOverride` marks `usedNonces[poolId][nonce] = true` atomically upon verification, rendering replay impossible. $`\blacksquare`$
 
 ### Theorem 3.4 (`INV-05`: Unconditional `beforeSwap` Fail-Safe Liveness & Transient Hygiene)
 > For every dynamic-fee pool (`key.fee.isDynamicFee() == true`), for any arbitrary calldata $`\texttt{hookData} \in \{0,1\}^*`$, `LiquidityShieldV4Hook.beforeSwap` invoked by `PoolManager` never reverts and leaves transient storage cleanly cleared whenever fallback triggers:
@@ -73,7 +73,7 @@ $$
 \forall \texttt{hookData} \in \{0,1\}^*, \quad \texttt{beforeSwap}(\cdot, \cdot, \cdot, \texttt{hookData}) \Downarrow (\texttt{selector}, \Delta_0, \gamma_{\text{out}} \mid \texttt{0x400000}).
 $$
 
-**Proof.** When `!key.fee.isDynamicFee()`, `beforeSwap` clears transient slots via `_clearPendingFeeMeta(poolIdRaw)` and returns `(selector, ZERO_DELTA, 0)`. Otherwise, if `hookData.length == 0`, it clears transient slots, emits `DefensiveFeeFallbackTriggered(poolIdRaw, defaultPoolFeeBps)`, and returns `defaultPoolFeeBps | OVERRIDE_FEE_FLAG`. If `hookData.length > 0`, `beforeSwap` delegates verification to `this.verifyFeeOverrideAndSplit(poolIdRaw, hookData)` inside a `try / catch` isolation block; any revert (`InvalidHookDataLength`, expired block/timestamp, replay, bad signer, invalid pool) is caught cleanly in the `catch` branch, clearing transient state, emitting `DefensiveFeeFallbackTriggered`, and returning `defaultPoolFeeBps | OVERRIDE_FEE_FLAG`. Thus `totalBeforeSwapReverts == 0` identically. $`\blacksquare`$
+**Proof.** When `!key.fee.isDynamicFee()`, `beforeSwap` clears transient slots via `_clearPendingSwapState(poolIdRaw)` and returns `(selector, ZERO_DELTA, 0)`. Otherwise, if `hookData.length == 0`, it clears transient slots, emits `DefensiveFeeFallbackTriggered(poolIdRaw, defaultPoolFeeBps)`, and returns `defaultPoolFeeBps | OVERRIDE_FEE_FLAG`. If `hookData.length > 0`, `beforeSwap` delegates verification to `this.verifyFeeOverrideAndSplit(poolIdRaw, hookData)` inside a `try / catch` isolation block; any revert (`InvalidHookDataLength`, expired block/timestamp, replay, bad signer, invalid pool) is caught cleanly in the `catch` branch, clearing transient state, emitting `DefensiveFeeFallbackTriggered`, and returning `defaultPoolFeeBps | OVERRIDE_FEE_FLAG`. Thus `totalBeforeSwapReverts == 0` identically. $`\blacksquare`$
 
 ---
 
@@ -88,7 +88,7 @@ $$
 ### Theorem 3.5 (Strict Positivity of the Defensive Fee Separation Gap δ > 0)
 > Consider the 2-state regime transition kernel $P$ between calm baseline state $`q_{\mathrm{calm}}`$ ($`\gamma = \gamma_{\mathrm{base}}`$) and active defensive override state $`q_{\mathrm{def}}`$ ($`\gamma \ge \gamma_{\mathrm{base}} + \delta`$). Whenever $`\delta > 0`$, the observable fee operator $`\Gamma = \mathrm{diag}(\gamma_{\mathrm{base}}, \gamma_{\mathrm{def}})`$ admits a strictly positive spectral gap $`\lambda_2(\Gamma) - \lambda_1(\Gamma) \ge \delta > 0`$, ensuring unambiguous cryptographic separation between fallback baseline flow and attested toxic-regime protection.
 
-**Proof.** Because `DynamicFeeApplied` is emitted exclusively in `afterSwap` when `_consumePendingFeeMeta(poolIdRaw)` observes an active EIP-1153 transient slot with verified `nonce != 0`, whereas `DefensiveFeeFallbackTriggered` is emitted in `beforeSwap` with `protocolFeePips = 0` and transient state zeroed, the two event classes occupy disjoint state transitions. The eigenvalue separation of $`\Gamma`$ over `I_active` satisfies:
+**Proof.** Because `DynamicFeeApplied` is emitted exclusively in `afterSwap` when `_consumePendingSwapState(poolIdRaw)` observes an active EIP-1153 transient slot with verified `nonce != 0`, whereas `DefensiveFeeFallbackTriggered` is emitted in `beforeSwap` with `protocolFeePips = 0` and transient state zeroed, the two event classes occupy disjoint state transitions. The eigenvalue separation of $`\Gamma`$ over `I_active` satisfies:
 
 $$
 \lambda_2(\Gamma) - \lambda_1(\Gamma) \ge \inf_{n \in \mathcal{I}_{\text{active}}} (\gamma_n - \gamma_{\text{base}}) = \delta > 0. \qquad \blacksquare
@@ -119,11 +119,11 @@ Verification spans **`348 / 348`** passing audit suites (`100.0%` pass rate) alo
 | Suite / Invariant Harness | Configuration | Verified Outcome |
 | :--- | :--- | :--- |
 | **`InvariantsTest` (`INV-01`..`INV-05`)** | `256` stateful runs × `128` depth = **`32,768` calls** | **PASS (`0` reverts)** across `claimAccruedFees`, `executeMalformedFallbackSwap`, `executeSignedSwap`, `updateGovernanceBounds` |
-| **`testFuzz_validHookDataClampsSplitsAndAccruesERC6909`** | `1,000` stateless fuzz runs | **PASS** (`μ: 368,994` gas) — clamps, splits, and mints ERC-6909 1:1 |
-| **`testFuzz_emptyOrMalformedHookDataTriggersCalmFallback`** | `1,000` arbitrary calldata runs | **PASS** (`μ: 57,205` gas) — `0` reverts |
-| **`testFuzz_verifierRejectsExpiredBlockAndTimestamp`** | `1,000` boundary fuzz runs | **PASS** (`μ: 94,404` gas) — enforces block & ms expiry |
+| **`testFuzz_validHookDataClampsSplitsAndAccruesERC6909`** | `1,000` stateless fuzz runs | **PASS** (`μ: 368,806` gas) — clamps, splits, and mints ERC-6909 1:1 |
+| **`testFuzz_emptyOrMalformedHookDataTriggersCalmFallback`** | `1,000` arbitrary calldata runs | **PASS** (`μ: 57,233` gas) — `0` reverts |
+| **`testFuzz_verifierRejectsExpiredBlockAndTimestamp`** | `1,000` boundary fuzz runs | **PASS** (`μ: 94,407` gas) — enforces block & ms expiry |
 | **`testFuzz_verifierRejectsFeeAboveMaxAndHighS`** | `1,000` malleability fuzz runs | **PASS** (`μ: 79,072` gas) — enforces `MAX_FEE_PIPS` & EIP-2 low-`s` |
-| **`testFuzz_verifierRejectsReplayAndMinNonce`** | `1,000` replay fuzz runs | **PASS** (`μ: 214,704` gas) — blocks used & `< minValidNonce` nonces |
+| **`testFuzz_verifierRejectsReplayAndMinNonce`** | `1,000` replay fuzz runs | **PASS** (`μ: 214,715` gas) — blocks used & `< minValidNonce` nonces |
 | **Slither Static Analysis (`v0.11.6`)** | Full `contracts/src/` scan | **0 High / 0 Medium** findings |
 
 ---
