@@ -23,6 +23,7 @@ testnet-bridge-bundle.tar.gz
 arxiv_packages/
 grants_submissions/
 docs/publication_outreach/
+workers/
 *_audit.py
 upgrade_*.py
 tmp_*/
@@ -36,6 +37,7 @@ paper4_5_benchmarks.json
 paper4_5_full_7m.json
 
 # OS & editor files
+node_modules/
 .DS_Store
 Thumbs.db
 .vscode/

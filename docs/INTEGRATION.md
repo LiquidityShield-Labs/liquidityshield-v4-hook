@@ -96,117 +96,28 @@ for (uint256 s = 0;; ++s) {
 
 ### 2.3 Pool Initialization, Liquidity Provisioning & Swap Execution (Solidity)
 
-Pools using `LiquidityShieldV4Hook` **must** set `fee: LPFeeLibrary.DYNAMIC_FEE_FLAG` (`0x800000`) and strictly sort `currency0 < currency1`. Note that Uniswap v4 `PoolManager` requires all liquidity modifications and swaps to execute inside `IUnlockCallback.unlockCallback` and requires non-zero `sqrtPriceLimitX96` bounds on swaps:
+Pools using `LiquidityShieldV4Hook` **must** set `fee: LPFeeLibrary.DYNAMIC_FEE_FLAG` (`0x800000`) and strictly sort `currency0 < currency1`. All liquidity modifications and swaps execute inside `IUnlockCallback.unlockCallback`.
+
+Use the repository's stateless, non-custodial reference router **[`contracts/src/MinimalV4Router.sol`](../contracts/src/MinimalV4Router.sol)** (verified on an Ethereum Mainnet fork in [`contracts/script/RunMainnetSmokeSwap.s.sol`](../contracts/script/RunMainnetSmokeSwap.s.sol)):
+- Pulls owed input tokens directly from `msg.sender` (`payer`) via `_safeTransferFrom` (safe for non-standard ERC-20s like Mainnet USDT).
+- Sends output tokens directly to `msg.sender` (`recipient`) via `poolManager.take(currency, recipient, amount)` so **zero tokens are ever held or stuck in the router**.
+- Exposes `buildPoolKey`, `initializePool`, `modifyLiquidity` (add/remove), and `swapExactIn(key, zeroForOne, amountIn, hookData)`.
 
 ```solidity
-// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+// Example usage with contracts/src/MinimalV4Router.sol:
+MinimalV4Router router = new MinimalV4Router(IPoolManager(0x000000000004444c5dc75cB358380D2e3dE08A90));
 
-import {IERC20Minimal} from "@uniswap/v4-core/src/interfaces/external/IERC20Minimal.sol";
-import {IHooks} from "@uniswap/v4-core/src/interfaces/IHooks.sol";
-import {IPoolManager} from "@uniswap/v4-core/src/interfaces/IPoolManager.sol";
-import {IUnlockCallback} from "@uniswap/v4-core/src/interfaces/callback/IUnlockCallback.sol";
-import {LPFeeLibrary} from "@uniswap/v4-core/src/libraries/LPFeeLibrary.sol";
-import {BalanceDelta} from "@uniswap/v4-core/src/types/BalanceDelta.sol";
-import {Currency} from "@uniswap/v4-core/src/types/Currency.sol";
-import {PoolKey} from "@uniswap/v4-core/src/types/PoolKey.sol";
-import {ModifyLiquidityParams, SwapParams} from "@uniswap/v4-core/src/types/PoolOperation.sol";
+PoolKey memory key = router.buildPoolKey(
+    USDC, WETH, 10, IHooks(0x2aceC20899F7C7a75d4a9950912B41c5Fb3640c4)
+);
+router.initializePool(key, sqrtPriceX96);
 
-contract InstitutionalV4Router is IUnlockCallback {
-    uint160 internal constant MIN_SQRT_PRICE_LIMIT = 4_295_128_740; // MIN_SQRT_PRICE + 1
-    uint160 internal constant MAX_SQRT_PRICE_LIMIT =
-        1_461_446_703_485_210_103_287_273_052_203_988_822_378_723_970_341; // MAX_SQRT_PRICE - 1
+IERC20Minimal(USDC).approve(address(router), type(uint256).max);
+IERC20Minimal(WETH).approve(address(router), type(uint256).max);
+router.modifyLiquidity(key, tickLower, tickUpper, liquidityDelta);
 
-    IPoolManager public immutable poolManager;
-
-    constructor(IPoolManager _poolManager) {
-        poolManager = _poolManager;
-    }
-
-    function buildPoolKey(address tokenA, address tokenB, int24 tickSpacing, IHooks hook)
-        public
-        pure
-        returns (PoolKey memory key)
-    {
-        (address t0, address t1) = tokenA < tokenB ? (tokenA, tokenB) : (tokenB, tokenA);
-        key = PoolKey({
-            currency0: Currency.wrap(t0),
-            currency1: Currency.wrap(t1),
-            fee: LPFeeLibrary.DYNAMIC_FEE_FLAG, // 0x800000
-            tickSpacing: tickSpacing,
-            hooks: hook
-        });
-    }
-
-    function initializePool(PoolKey calldata key, uint160 sqrtPriceX96) external returns (int24) {
-        return poolManager.initialize(key, sqrtPriceX96);
-    }
-
-    function addLiquidity(PoolKey calldata key, int24 tickLower, int24 tickUpper, int256 liquidityDelta)
-        external
-    {
-        poolManager.unlock(abi.encode(uint8(0), key, tickLower, tickUpper, liquidityDelta, false, int256(0), bytes("")));
-    }
-
-    function swapExactIn(PoolKey calldata key, bool zeroForOne, uint256 amountIn, bytes calldata hookData)
-        external
-    {
-        poolManager.unlock(abi.encode(uint8(1), key, int24(0), int24(0), int256(0), zeroForOne, -int256(amountIn), hookData));
-    }
-
-    function unlockCallback(bytes calldata data) external override returns (bytes memory) {
-        require(msg.sender == address(poolManager), "ONLY_POOL_MANAGER");
-        (
-            uint8 mode,
-            PoolKey memory key,
-            int24 tickLower,
-            int24 tickUpper,
-            int256 liquidityDelta,
-            bool zeroForOne,
-            int256 amountSpecified,
-            bytes memory hookData
-        ) = abi.decode(data, (uint8, PoolKey, int24, int24, int256, bool, int256, bytes));
-
-        BalanceDelta delta;
-        if (mode == 0) {
-            (delta,) = poolManager.modifyLiquidity(
-                key,
-                ModifyLiquidityParams({
-                    tickLower: tickLower,
-                    tickUpper: tickUpper,
-                    liquidityDelta: liquidityDelta,
-                    salt: bytes32(0)
-                }),
-                ""
-            );
-        } else {
-            delta = poolManager.swap(
-                key,
-                SwapParams({
-                    zeroForOne: zeroForOne,
-                    amountSpecified: amountSpecified,
-                    sqrtPriceLimitX96: zeroForOne ? MIN_SQRT_PRICE_LIMIT : MAX_SQRT_PRICE_LIMIT
-                }),
-                hookData
-            );
-        }
-
-        _settle(key.currency0, delta.amount0());
-        _settle(key.currency1, delta.amount1());
-        return "";
-    }
-
-    function _settle(Currency currency, int128 amountDelta) internal {
-        if (amountDelta < 0) {
-            uint256 owed = uint256(int256(-amountDelta));
-            poolManager.sync(currency);
-            require(IERC20Minimal(Currency.unwrap(currency)).transfer(address(poolManager), owed));
-            poolManager.settle();
-        } else if (amountDelta > 0) {
-            poolManager.take(currency, address(this), uint256(int256(amountDelta)));
-        }
-    }
-}
+// Pass the 384-byte signed hookData from the Attestor API (or "" for 5 bps calm fallback):
+BalanceDelta delta = router.swapExactIn(key, true, amountIn, hookData);
 ```
 
 ---
@@ -342,6 +253,37 @@ flowchart LR
 5. **Cryptographic & Envelope Validation (`AdaptiveFeeHookVerifier`):** Checks `hookData.length == 384`, `overrideData.pool == address(poolManager)`, `chainId`, `poolId`, `feePips <= 1_000_000`, `block.number <= validUntilBlock`, `block.timestamp * 1000 <= validUntilTimestampMs`, `nonce != 0 && nonce >= minValidNonce && !usedNonces`, EIP-2 low-`s`, and `authorizedSigners[recovered]`. Marks `usedNonces[poolId][nonce] = true`.
 6. **Clamping, Atomic Split & Transient Persistence:** Clamps `rawFeePips` to `[minFeePips, maxFeePips]`, computes `protocolFeePips` and `lpFeePips = clampedFeePips - protocolFeePips`, writes state to EIP-1153 transient storage (`tstore`), and returns `lpFeePips | OVERRIDE_FEE_FLAG`.
 7. **Post-Swap Accrual (`afterSwap`):** Atomically loads and clears transient slots (`tload`/`tstore`), computes `protocolFeeAmount = FullMath.mulDiv(absUnspecified, protocolFeePips, 1_000_000)`, mints ERC-6909 claims to `address(this)` on `PoolManager`, emits `ProtocolFeeAccrued` + `DynamicFeeApplied`, and returns `SafeCast.toInt128(protocolFeeAmount)`.
+
+### 3.4 HTTP Attestor API Contract
+
+Integrators can request short-lived, canonical `384`-byte `hookData` payloads on demand over HTTPS:
+
+- **`GET /api/health`** — Returns live RPC head block, verifier/hook addresses, authorized signer address, and TTL/fee bounds.
+- **`GET /api/attest?poolId=0x...&token0=0x...&token1=0x...`** — Computes pair-aware dynamic fee pricing across Mainnet token pairs (falling back safely to `500 pips` / `5 bps` when a token has no external price feed), signs a unique `uint64 nonce` with `validUntilBlock = head + 3` and `validUntilTimestampMs = now + 36_000`, and returns the exact `384`-byte `hookData`:
+
+```bash
+curl -s "https://<attestor-endpoint>/api/attest?poolId=0x2567e58da362156cf9401c691d6fc49452173d0bfd47ecb4e6d0cd72fd1f8559&token0=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&token1=0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+```
+
+```json
+{
+  "chainId": 1,
+  "poolManager": "0x000000000004444c5dc75cB358380D2e3dE08A90",
+  "hook": "0x2aceC20899F7C7a75d4a9950912B41c5Fb3640c4",
+  "verifier": "0x10FaEd56CB65f126932E8daEBC6Af459a0C9708e",
+  "poolId": "0x2567e58da362156cf9401c691d6fc49452173d0bfd47ecb4e6d0cd72fd1f8559",
+  "pair": "ETH-USD",
+  "pricingMode": "live_spot_divergence",
+  "feePips": 500,
+  "validUntilBlock": "26683033",
+  "validUntilTimestampMs": "1797919236000",
+  "nonce": "1797919200000123",
+  "signer": "0x09afeE0560a6E0A60EA1f19AD3FbCFE470602336",
+  "signature65": "0x...",
+  "hookData": "0x...",
+  "hookDataBytes": 384
+}
+```
 
 ---
 
